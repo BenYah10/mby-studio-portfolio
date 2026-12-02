@@ -229,3 +229,33 @@
     padding: 24px;
   }
 }
+
+/* Administrative Turnstile integration */
+
+.captcha {
+  width: 100%;
+  min-width: 0;
+  margin: 2px 0 12px;
+}
+
+.captcha p {
+  margin: 8px 0;
+  color: #64778a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.captcha button {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #38588d;
+  text-decoration: underline;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.captcha button:focus-visible {
+  outline: 2px solid #38588d;
+  outline-offset: 3px;
+}

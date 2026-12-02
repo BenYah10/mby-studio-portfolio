@@ -60,6 +60,7 @@ export function isAdminAuthEnabled(): boolean {
     !process.env.VERCEL &&
     !process.env.VERCEL_ENV &&
     process.env.MBY_ADMIN_ENVIRONMENT === "test" &&
-    process.env.MBY_ADMIN_ENABLED === "1"
+    process.env.MBY_ADMIN_ENABLED === "1" &&
+    process.env.MBY_ADMIN_LOCAL_DEMO === "0"
   );
 }

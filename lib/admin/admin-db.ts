@@ -37,7 +37,8 @@ function assertAdminDatabaseEnvironment() {
     process.env.VERCEL ||
     process.env.VERCEL_ENV ||
     process.env.MBY_ADMIN_ENVIRONMENT !== "test" ||
-    process.env.MBY_ADMIN_ENABLED !== "1"
+    process.env.MBY_ADMIN_ENABLED !== "1" ||
+    process.env.MBY_ADMIN_LOCAL_DEMO !== "0"
   ) {
     throw new Error("Administrative database access disabled.");
   }
