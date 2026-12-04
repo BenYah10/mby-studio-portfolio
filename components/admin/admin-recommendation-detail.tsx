@@ -180,6 +180,8 @@ const expectedConsents = [
   "publish_linkedin",
 ];
 
+// Current publication requirements; historical evidence is never modified.
+const requiredConsents = ["authenticity", "private_processing", "publish_quote", "publish_identity", "publish_role", "publish_linkedin"];
 function localized(
   code: string,
   language: Language
@@ -399,6 +401,12 @@ export default function AdminRecommendationDetail({
       ).length === 1
     );
 
+  const missingRequired = requiredConsents.filter(type => {
+    const matches = data?.consents.filter(c => c.type === type) ?? [];
+    return matches.length !== 1 || !matches[0].granted || (type === "publish_quote" && (!original || matches[0].versionId !== original.id));
+  });
+  const missingOptional = expectedConsents.filter(type => !requiredConsents.includes(type) && !data?.consents.some(c => c.type === type));
+  const publicationProtected = submission?.status === "published" || !!data?.publications.some(p => (p.status === "published" || p.status === "active") && p.unpublishedAt === null);
   return (
     <section className="adm-detail-workspace">
 
@@ -671,6 +679,9 @@ export default function AdminRecommendationDetail({
 
             )}
 
+            <p className="adm-detail-meta">{fr ? "Consentements obligatoires accordés et non ambigus : " : "Required consents granted and unambiguous: "}{requiredConsents.length - missingRequired.length} / {requiredConsents.length}</p>
+            {missingRequired.length > 0 && <div role="alert" className="adm-consent-missing"><strong>{fr ? "Conditions de publication à vérifier" : "Publication requirements to review"}</strong><ul>{missingRequired.map(type => <li key={type}>{localized(type,language)}</li>)}</ul><p>{fr ? "Preuve absente, refusée, ambiguë ou liée à une autre version. La validation serveur reste obligatoire." : "Evidence missing, refused, ambiguous or bound to another version. Server validation remains mandatory."}</p></div>}
+            {missingOptional.length > 0 && <p className="adm-detail-meta">{fr ? "Preuves facultatives absentes : " : "Missing optional evidence: "}{missingOptional.map(type=>localized(type,language)).join(", ")}</p>}
             {data.consents.map(consent => (
 
               <div
@@ -684,7 +695,7 @@ export default function AdminRecommendationDetail({
                     {localized(
                       consent.type,
                       language
-                    )}
+                    )}{" — "}<span className="adm-consent-kind">{requiredConsents.includes(consent.type) ? (fr ? "Obligatoire" : "Required") : expectedConsents.includes(consent.type) ? (fr ? "Facultatif" : "Optional") : (fr ? "À classifier" : "Unclassified")}</span>
                   </strong>
 
                   <span className={
@@ -959,10 +970,12 @@ export default function AdminRecommendationDetail({
               {fr ? "Conservation" : "Retention"}
             </h2>
 
+            {publicationProtected && <p className="adm-detail-private">{fr ? "Publication active : l’échéance enregistrée n’est pas une date de suppression automatique. La revue de conservation demeure nécessaire." : "Active publication: the recorded deadline is not an automatic deletion date. Retention review remains necessary."}</p>}
+            {data.retention.legalHold && <p className="adm-detail-private">{fr ? "Gel actif : aucune purge pendant le gel." : "Active hold: no purge during the hold."}</p>}
             <dl className="adm-detail-grid">
 
               <Field
-                label={fr ? "Échéance de conservation" : "Retention deadline"}
+                label={fr ? "Échéance enregistrée" : "Recorded retention deadline"}
                 value={date(
                   data.retention.retentionDueAt
                 )}

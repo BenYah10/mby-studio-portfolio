@@ -682,6 +682,8 @@ export default function AdminRecommendationActions({
 
             </select>
 
+            <div className="adm-rec-filter-actions">
+            <button type="button" className="adm-rec-button" disabled={disabled || !reason} onClick={()=>setReason("")}>{fr ? "Annuler la sélection" : "Clear selection"}</button>
             <button
               type="button"
               className="adm-rec-button adm-moderation-danger"
@@ -690,6 +692,7 @@ export default function AdminRecommendationActions({
             >
               {fr ? "Rejeter" : "Reject"}
             </button>
+            </div>
 
           </fieldset>
 
