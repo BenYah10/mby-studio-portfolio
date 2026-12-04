@@ -9,15 +9,17 @@
  * Supabase native CAPTCHA validation.
  * Verified administrative identity.
  *
- * This phase does not persist browser sessions
- * or grant administrative dashboard access.
+ * This phase persists only an encrypted intermediate MFA session
+ * and never grants administrative dashboard access.
  */
 
-import { createClient } from "@supabase/supabase-js";
+import {
+  authenticateForMfa,
+} from "@/lib/admin/mfa-primary-auth";
 import { NextResponse } from "next/server";
 
 import {
-  getAdminAuthConfig,
+
   isAdminAuthEnabled,
 } from "@/lib/admin/auth-config";
 
@@ -30,7 +32,7 @@ import {
   normalizeAdminEmail,
 } from "@/lib/admin/login-rate-limit";
 
-import { getAdminDb } from "@/lib/admin/admin-db";
+
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -46,7 +48,8 @@ type ResponseCode =
   | "AUTH_FAILED"
   | "RATE_LIMITED"
   | "SERVICE_UNAVAILABLE"
-  | "PRIMARY_AUTH_VERIFIED";
+  | "MFA_REQUIRED"
+  | "MFA_FLOW_EXISTS";
 
 function respond(
   status: number,
@@ -71,29 +74,6 @@ function respond(
 // ============================================================
 
 const MAX_BODY_BYTES = 8192;
-const AUTH_FETCH_TIMEOUT_MS = 10_000;
-
-// Bound each network request and preserve cancellation signals.
-const adminAuthFetch: typeof fetch = (input, init) => {
-  const timeoutSignal =
-    AbortSignal.timeout(AUTH_FETCH_TIMEOUT_MS);
-
-  const existingSignal =
-    init?.signal ??
-    (input instanceof Request ? input.signal : undefined);
-
-  const signal = existingSignal
-    ? AbortSignal.any([existingSignal, timeoutSignal])
-    : timeoutSignal;
-
-  return fetch(input, {
-    ...init,
-    signal,
-    cache: "no-store",
-    redirect: "error",
-  });
-};
-
 type LoginInput = {
   email: string;
   password: string;
@@ -255,206 +235,20 @@ export async function POST(request: Request) {
     return respond(503, "SERVICE_UNAVAILABLE");
   }
 
-  // 3.4 - Request-scoped, non-persistent Auth client.
-  // No browser cookies are created in this phase.
+  // 3.4 - Establish a verified intermediate MFA session.
+  // The dashboard remains inaccessible.
 
   try {
 
-    const config = getAdminAuthConfig();
+    const result =
+      await authenticateForMfa(input);
 
-    const supabase = createClient(
-      config.url,
-      config.publishableKey,
-      {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-          detectSessionInUrl: false,
-        },
-        global: {
-          fetch: adminAuthFetch,
-        },
-      }
+    return respond(
+      result.status,
+      result.code
     );
 
-    let result: {
-      status: number;
-      code: ResponseCode;
-    } = {
-      status: 503,
-      code: "SERVICE_UNAVAILABLE",
-    };
-
-    let sessionCreated = false;
-
-    try {
-
-      // Supabase performs native CAPTCHA verification.
-      // Do not call Cloudflare Siteverify separately.
-
-      const { data, error } =
-        await supabase.auth.signInWithPassword({
-          email: input.email,
-          password: input.password,
-          options: {
-            captchaToken: input.captchaToken,
-          },
-        });
-
-      sessionCreated = Boolean(data.session);
-
-      // Do not return early after the Auth request.
-      // The final response must account for session cleanup.
-
-      if (error) {
-
-        if (error.status === 429) {
-
-          result = {
-            status: 429,
-            code: "RATE_LIMITED",
-          };
-
-        } else if (
-          error.status === undefined ||
-          error.status >= 500
-        ) {
-
-          result = {
-            status: 503,
-            code: "SERVICE_UNAVAILABLE",
-          };
-
-        } else {
-
-          result = {
-            status: 401,
-            code: "AUTH_FAILED",
-          };
-
-        }
-
-      } else if (!data.user || !data.session) {
-
-        result = {
-          status: 503,
-          code: "SERVICE_UNAVAILABLE",
-        };
-
-      } else {
-
-        // Verify the identity with the Auth server.
-
-        const verified =
-          await supabase.auth.getUser(
-            data.session.access_token
-          );
-
-        if (verified.error) {
-
-          result = {
-            status: 503,
-            code: "SERVICE_UNAVAILABLE",
-          };
-
-        } else if (
-          !verified.data.user ||
-          verified.data.user.id !== data.user.id
-        ) {
-
-          result = {
-            status: 401,
-            code: "AUTH_FAILED",
-          };
-
-        } else {
-
-          // Use only the server-verified Auth identity.
-
-          const db = getAdminDb();
-
-          const [row] = await db<{
-            eligibility: string;
-          }[]>`
-            SELECT
-              mby_admin.get_identity_eligibility(
-                ${verified.data.user.id}::uuid
-              ) AS eligibility
-          `;
-
-          if (
-            row?.eligibility === "active" ||
-            row?.eligibility === "pending_mfa"
-          ) {
-
-            // Primary authentication only.
-            // No browser session or dashboard access.
-
-            result = {
-              status: 200,
-              code: "PRIMARY_AUTH_VERIFIED",
-            };
-
-          } else if (
-            row?.eligibility === "denied"
-          ) {
-
-            result = {
-              status: 401,
-              code: "AUTH_FAILED",
-            };
-
-          }
-        }
-      }
-
-    } catch {
-
-      result = {
-        status: 503,
-        code: "SERVICE_UNAVAILABLE",
-      };
-
-    } finally {
-
-      // Revoke this temporary Auth session.
-      // Do not revoke unrelated user sessions.
-
-      if (sessionCreated) {
-
-        try {
-
-          const { error } =
-            await supabase.auth.signOut({
-              scope: "local",
-            });
-
-          if (error) {
-
-            result = {
-              status: 503,
-              code: "SERVICE_UNAVAILABLE",
-            };
-
-          }
-
-        } catch {
-
-          result = {
-            status: 503,
-            code: "SERVICE_UNAVAILABLE",
-          };
-
-        }
-      }
-    }
-
-    return respond(result.status, result.code);
-
   } catch {
-
-    // Never disclose credentials, tokens, UUIDs,
-    // database errors or internal configuration.
 
     return respond(
       503,
@@ -462,4 +256,5 @@ export async function POST(request: Request) {
     );
 
   }
+
 }

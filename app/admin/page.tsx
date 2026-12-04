@@ -1,21 +1,34 @@
 /**
- * MBY Consulting - Administrative dashboard route
- *
- * ADM-UI.04 / D02 / D03.03-C05-E03
- *
- * Local demonstration only.
- * No private administrative data.
- * Mutually exclusive with real authentication.
+ * MBY Consulting - Protected administrative dashboard.
+ * Isolated local TEST environment.
+ * AAL2 and RBAC validation before rendering.
  */
 
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
 import AdminShell from "@/components/admin/admin-shell";
+import AdminSessionBoundary from "@/components/admin/admin-session-boundary";
+
+import {
+  getAdminAuthConfig,
+  isAdminAuthEnabled,
+} from "@/lib/admin/auth-config";
+
+import {
+  requireAdminPageAccess,
+} from "@/lib/admin/admin-access";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    lang?: string | string[];
+  }>;
+}) {
+
   const requestHeaders = await headers();
 
   if (
@@ -23,12 +36,49 @@ export default async function AdminPage() {
     process.env.VERCEL ||
     process.env.VERCEL_ENV ||
     process.env.MBY_ADMIN_ENVIRONMENT !== "test" ||
-    process.env.MBY_ADMIN_ENABLED !== "0" ||
-    process.env.MBY_ADMIN_LOCAL_DEMO !== "1" ||
     requestHeaders.get("host") !== "127.0.0.1:3000"
   ) {
     notFound();
   }
 
-  return <AdminShell />;
+  const demo =
+    process.env.MBY_ADMIN_ENABLED === "0" &&
+    process.env.MBY_ADMIN_LOCAL_DEMO === "1";
+
+  if (demo) {
+    return <AdminShell />;
+  }
+
+  if (!isAdminAuthEnabled()) {
+    notFound();
+  }
+
+  try {
+    getAdminAuthConfig();
+  } catch {
+    notFound();
+  }
+
+  const params = await searchParams;
+
+  const language =
+    params.lang === "en" ? "en" : "fr";
+
+  const access =
+    await requireAdminPageAccess(
+      "dashboard.read",
+      language
+    );
+
+  return (
+    <AdminSessionBoundary
+      language={language}
+      expiresAt={access.session.expiresAt.getTime()}
+      idleExpiresAt={access.session.idleExpiresAt.getTime()}
+      tokenExpiresAt={access.identity.expiresAt * 1000}
+    >
+      <AdminShell />
+    </AdminSessionBoundary>
+  );
+
 }

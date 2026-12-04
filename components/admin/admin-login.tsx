@@ -62,7 +62,7 @@ const copy = {
     status: {
       idle: "Veuillez saisir vos identifiants et compléter la vérification de sécurité.",
       pending: "Vérification de vos identifiants en cours...",
-      verified: "Authentification primaire vérifiée. L’accès administratif reste indisponible jusqu’à la mise en place du MFA.",
+      verified: "Poursuite vers la vérification MFA.",
       failed: "Connexion impossible. Veuillez vérifier vos identifiants et recommencer la vérification de sécurité.",
       invalid: "La demande est invalide. Veuillez vérifier les champs.",
       limited: "Trop de tentatives. Veuillez patienter jusqu’à 15 minutes avant de réessayer.",
@@ -90,7 +90,7 @@ const copy = {
     status: {
       idle: "Enter your credentials and complete the security verification.",
       pending: "Verifying your credentials...",
-      verified: "Primary authentication verified. Administrative access remains unavailable until MFA is implemented.",
+      verified: "Continuing to MFA verification.",
       failed: "Unable to sign in. Check your credentials and complete a new security verification.",
       invalid: "Invalid request. Please check the form fields.",
       limited: "Too many attempts. Please wait up to 15 minutes before trying again.",
@@ -206,9 +206,20 @@ export default function AdminLogin({
 
       if (
         response.status === 200 &&
-        result.code === "PRIMARY_AUTH_VERIFIED"
+        (
+          result.code === "MFA_REQUIRED" ||
+          result.code === "MFA_FLOW_EXISTS"
+        )
       ) {
         setStatus("verified");
+
+        if (passwordRef.current) {
+          passwordRef.current.value = "";
+        }
+
+        window.location.replace(
+          `/admin/mfa/?lang=${language}`
+        );
 
       } else if (
         response.status === 400 &&

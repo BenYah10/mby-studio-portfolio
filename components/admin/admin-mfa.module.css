@@ -1,0 +1,121 @@
+/* MBY Consulting - Administrative MFA interface */
+
+.sessionInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #edf2f7;
+  border: 1px solid #d5dfe8;
+  border-radius: 7px;
+  padding: 12px;
+  margin: 16px 0;
+  color: #38516c;
+  font-size: 13px;
+}
+
+.sessionInfo strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.enrollment {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.qrPanel {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  margin: 20px 0;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #38516c;
+}
+
+.qrPanel img {
+  display: block;
+  background: #fff;
+  max-width: 100%;
+  height: auto;
+  padding: 10px;
+}
+
+.qrPanel details {
+  width: 100%;
+}
+
+.qrPanel summary {
+  cursor: pointer;
+  color: #38588d;
+}
+
+.setupKey {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #d5dfe8;
+  border-radius: 5px;
+  user-select: all;
+}
+
+.secretWarning {
+  color: #76592b;
+  font-size: 11px;
+}
+
+.codeInput {
+  text-align: center;
+  letter-spacing: 0.4em;
+  font-size: 24px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.attempts {
+  margin-top: 12px;
+  color: #64778a;
+  font-size: 12px;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  color: #38588d;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.secondary:focus-visible {
+  outline: 2px solid #38588d;
+  outline-offset: 4px;
+}
+
+.completion {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #d5dfe8;
+  border-radius: 7px;
+  color: #286446;
+  background: #f5f9f6;
+  font-size: 14px;
+  line-height: 1.6;
+}
