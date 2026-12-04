@@ -8,6 +8,7 @@ import { t3 } from "@/content/t3";
 import { SiteShell } from "./site-shell";
 import { ContactForm } from "./contact-form";
 import { RecommendationsSection } from "./recommendations-section";
+import { ServiceCards } from "./service-cards";
 export type MarketingPage="home"|"services"|"work"|"about"|"recommendations"|"contact";
 function Buttons({locale}:{locale:Locale}){const c=t3[locale];return <div className="t3-actions"><Link className="t3-button" href={routePaths.work[locale]}>{c.seeWork}</Link><Link className="t3-button t3-button-secondary" href={routePaths.contact[locale]}>{c.talk}</Link></div>;}
 function WorkGrid({locale}:{locale:Locale}){const c=t3[locale];const ordered=[...projects].filter(p=>p.caseStudyAvailable).sort((a,b)=>Number(b.slug==="manufacturing-business-systems-mapping")-Number(a.slug==="manufacturing-business-systems-mapping"));return <div className="t3-cards">{ordered.map(p=><article className="t3-card" key={p.slug}>{p.media?.image&&<Image className="t3-visual" src={(locale==="fr"?p.media.imageFr:p.media.imageEn)||p.media.image} width={600} height={338} alt={p.media.alt}/>}<p className="t3-eyebrow">{p.slug==="manufacturing-business-systems-mapping"?(locale==="fr"?"Étude conceptuelle":"Conceptual study"):p.category}</p><h3>{p.title}</h3>{p.slug==="manufacturing-business-systems-mapping"&&<p>{c.disclaimer}</p>}<Link href={getCaseStudyPath(p.slug,locale)}>{c.caseStudy} →</Link></article>)}</div>}
@@ -34,7 +35,7 @@ export async function MarketingPages({locale,page}:{locale:Locale;page:Marketing
     )}
 
   </div></section><section className="t3-section"><div className="t3-container">{
- page==="services"?<><div className="t3-cards">{c.capabilities.map(item=><article className="t3-card" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div><Buttons locale={locale}/></>:
+ page==="services"?<><ServiceCards locale={locale}/><Buttons locale={locale}/></>:
  page==="work"?<WorkGrid locale={locale}/>:
  page==="about"?<><h2>{locale==="fr"?"Parcours et évolution":"Professional journey"}</h2><ol className="t3-steps">{c.story.map(item=><li key={item}>{item}</li>)}</ol><Buttons locale={locale}/></>:
  page==="recommendations"?<RecommendationsSection locale={locale}/>:

@@ -31,7 +31,7 @@ export default async function LocalizedCaseStudyPage({ params }: PageProps) {
   const dictionary = await getDictionary(locale);
 
   return (
-    <div className="mby-case-light">
+    <div className={slug === "manufacturing-business-systems-mapping" ? "mby-case-light mby-manufacturing-case" : "mby-case-light"}>
       {/* T3 Header CSS remains confined to this wrapper, not the dark diagrams. */}
       <div className="mby-t3 mby-case-header">
         <a className="t3-skip" href="#case-study-content">

@@ -13,7 +13,7 @@ export const t3 = {
       services: { eyebrow: "Services", title: "Donner de la clarté aux processus et aux systèmes.", lead: "Une démarche structurée pour comprendre les opérations, formaliser les besoins et préparer des améliorations réalisables." },
       work: { eyebrow: "Réalisations", title: "Des analyses, des modèles et des produits exploratoires.", lead: "Un aperçu de projets personnels, de démonstrations et d’études conceptuelles. Chaque étude précise sa nature et son niveau de réalisation." },
       about: { eyebrow: "À propos", title: "Une pratique à la croisée des opérations et des systèmes.", lead: "Mon parcours commence en analyse TI orientée gestion de la chaîne d’approvisionnement, puis évolue vers l’analyse fonctionnelle, les systèmes et la cartographie des processus." },
-      recommendations: { eyebrow: "Recommandations", title: "La confiance se démontre, elle ne s’invente pas.", lead: "Cet espace accueillera des recommandations professionnelles vérifiées, publiées avec leur source et les autorisations nécessaires." },
+      recommendations: { eyebrow: "Recommandations", title: "La confiance se démontre, elle ne s’invente pas.", lead: "Découvrez les recommandations professionnelles issues de mes collaborations, vérifiées et publiées avec l’accord de leurs auteurs." },
       contact: { eyebrow: "Contact", title: "Échangeons sur vos enjeux métier et systèmes.", lead: "Décrivez brièvement votre contexte, vos objectifs ou votre besoin d’analyse. Un premier échange permettra de préciser le périmètre." },
     },
     capabilities: [
@@ -37,7 +37,7 @@ export const t3 = {
       services: { eyebrow: "Services", title: "Bringing clarity to processes and systems.", lead: "A structured approach to understanding operations, defining requirements and preparing actionable improvements." },
       work: { eyebrow: "Work", title: "Analysis, models and exploratory products.", lead: "A selection of independent projects, demonstrations and conceptual studies. Each case study describes its scope and status." },
       about: { eyebrow: "About", title: "Working at the intersection of operations and systems.", lead: "My journey began in IT analysis for supply chain management and evolved into functional analysis, business systems and process mapping." },
-      recommendations: { eyebrow: "Recommendations", title: "Trust is earned, not fabricated.", lead: "Verified professional recommendations will appear here, with their source and appropriate permission to publish." },
+      recommendations: { eyebrow: "Recommendations", title: "Trust is earned, not fabricated.", lead: "Explore professional recommendations from my past collaborations, verified and published with the consent of their authors." },
       contact: { eyebrow: "Contact", title: "Let's talk about your business and systems challenges.", lead: "Share your context, objectives or analysis needs. An initial conversation can help define a practical scope." },
     },
     capabilities: [
