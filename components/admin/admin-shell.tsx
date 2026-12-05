@@ -13,6 +13,7 @@ import AdminRecommendations, {
 
 import AdminHistory from "./admin-history";
 import AdminNotifications from "./admin-notifications";
+import AdminRetention from "./admin-retention";
 
 const icons = [LayoutDashboard, MessageSquare, Mail, Bell, History, Archive, Server, Shield, Settings];
 const copy = {
@@ -90,7 +91,9 @@ export default function AdminShell(){
             ? lang === "fr" ? "Suivi des notifications professionnelles" : "Professional notification monitoring"
             : section === 4 && session
               ? lang === "fr" ? "Traçabilité des opérations administratives" : "Administrative audit trail"
-              : t.pending}
+              : section === 5 && session
+                ? lang === "fr" ? "Supervision du cycle de vie des données" : "Data lifecycle oversight"
+                : t.pending}
   </p>
  {section===0&&<><div className="adm-grid">{t.cards.map((c,i)=><article className="adm-card" key={c}><h2>{c}</h2><div className="adm-number">{session
     ? [
@@ -107,7 +110,7 @@ export default function AdminShell(){
               : "Unavailable",
         "OFF"
       ][i]
-    : t.values[i]}</div></article>)}</div><div className="adm-grid"><article className="adm-card"><h2>{t.modules}</h2>{[1,2,3,4,6].map(i=><button className="adm-link" key={i} onClick={()=>setSection(i)}>{t.nav[i]} →</button>)}</article><article className="adm-card"><h2>{t.services}</h2>{['Supabase PostgreSQL','Upstash Redis','Resend','Cloudflare Turnstile'].map(s=><div className="adm-line" key={s}>{s}<span>—</span></div>)}</article></div></>}
+    : t.values[i]}</div></article>)}</div><div className="adm-grid"><article className="adm-card"><h2>{t.modules}</h2>{[1,2,3,4,5,6].map(i=><button className="adm-link" key={i} onClick={()=>setSection(i)}>{t.nav[i]} →</button>)}</article><article className="adm-card"><h2>{t.services}</h2>{['Supabase PostgreSQL','Upstash Redis','Resend','Cloudflare Turnstile'].map(s=><div className="adm-line" key={s}>{s}<span>—</span></div>)}</article></div></>}
  {section===6&&<article className="adm-card"><h2>{t.budget}</h2><div className="adm-number">{money(76.25)}</div>{[['Supabase',42.35],['Vercel',33.90]].map(([n,v])=><div className="adm-line" key={n}>{n}<strong>{money(Number(v))}</strong></div>)}<div className="adm-line">Microsoft 365<span>{t.future}</span></div></article>}
  {section===8&&<><article className="adm-card"><h2>{t.prefs}</h2><label htmlFor="adm-zone">{t.zone}</label><select id="adm-zone" value={zone} onChange={e=>setZone(e.target.value as Zone)}>{zones.map(z=><option key={z}>{z}</option>)}</select><label htmlFor="adm-lang">{t.language}</label><select id="adm-lang" value={lang} onChange={e=>setLang(e.target.value as Language)}><option value="fr">Français</option><option value="en">English</option></select><p>{t.sample}: {formatDate('2026-12-01T19:00:00Z',lang,zone)}</p><button className="adm-link" onClick={()=>{setLang('fr');setZone('America/Toronto');}}>{t.reset}</button></article><article className="adm-card"><h2>{t.flags}</h2><div className="adm-line">{t.nav[2]}<strong>OFF</strong></div><div className="adm-line">Microsoft 365<span>{t.future}</span></div></article></>}
  {section === 1 && session && (
@@ -120,7 +123,8 @@ export default function AdminShell(){
 
   {section === 3 && session && <AdminNotifications language={lang} zone={zone}/> }
   {section === 4 && session && <AdminHistory language={lang} zone={zone}/> }
+  {section === 5 && session && <AdminRetention language={lang} zone={zone}/> }
   {![0,6,8].includes(section)&&
-    !([1,3,4].includes(section) && session)&&<article className="adm-card"><h2>{t.planned}</h2><p>{t.pending}</p></article>}
+    !([1,3,4,5].includes(section) && session)&&<article className="adm-card"><h2>{t.planned}</h2><p>{t.pending}</p></article>}
  </main></div></div>;
 }

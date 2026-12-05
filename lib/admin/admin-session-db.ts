@@ -42,6 +42,7 @@ export const ADMIN_PERMISSIONS = [
   "infrastructure.read",
   "budget.manage",
   "history.read",
+  "retention.read",
   "retention.manage",
   "security.manage",
   "administrators.manage",

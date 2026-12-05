@@ -680,3 +680,44 @@
 .adm-consent-kind { font-size: 12px; color: #52677a; font-weight: 500; }
 .adm-consent-missing { padding: 12px; background: #fff4df; border-radius: 6px; font-size: 13px; }
 .adm-moderation .adm-rec-filter-actions { margin-top: 4px; }
+
+/* ADM-12-C01 — Retention workspace, reusing administrative styles. */
+.adm-retention .adm-rec-heading p { margin: 0; }
+.adm-retention .adm-rec-table { margin-top: 16px; }
+.adm-retention .adm-line { flex-wrap: wrap; }
+.adm-retention code { overflow-wrap: anywhere; }
+.adm-retention .adm-monitor-dialog .adm-monitor-details dd { overflow-wrap: anywhere; }
+
+/* ADM-12-D02-B — Retention decision controls. */
+.adm-ret-management { border-top: 1px solid #d5dfe8; margin-top: 20px; padding-top: 14px; overflow-wrap: anywhere; }
+.adm-ret-management fieldset { border: 1px solid #d5dfe8; border-radius: 8px; margin: 16px 0; padding: 12px; min-width: 0; }
+.adm-ret-management label { display: block; margin: 12px 0 6px; font-size: 14px; }
+.adm-ret-management select,.adm-ret-management textarea,.adm-ret-management input[type=date] { width: 100%; font: inherit; padding: 9px; border: 1px solid #bdcad8; border-radius: 6px; background: white; color: #132c43; }
+.adm-ret-management .adm-moderation-check { display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.adm-ret-management .adm-moderation-check input { flex-shrink: 0; }
+.adm-ret-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.adm-main .adm-ret-success { color: #24583b; }
+
+/* ADM-12-D04 — Compact, scroll-safe retention detail and hold review metrics. */
+.adm-ret-detail-dialog { width:min(820px,calc(100vw - 32px)); }
+.adm-ret-detail-dialog > .adm-confirmation-content { max-height:calc(100dvh - 36px); }
+.adm-ret-detail-dialog > .adm-confirmation-content > .adm-confirmation-header,.adm-ret-detail-dialog > .adm-confirmation-content > .adm-confirmation-footer { flex-shrink:0; }
+.adm-ret-detail-dialog > .adm-confirmation-content > .adm-confirmation-body { min-height:0; overflow-y:auto; }
+.adm-ret-detail-dialog .adm-ret-management { border-top:0; margin-top:0; padding-top:0; }
+.adm-ret-detail-dialog .adm-ret-management > h3:first-child { margin-top:0; }
+.adm-ret-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 20px; }
+.adm-ret-fields > div:first-child { grid-column:1/-1; }
+.adm-hold-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:12px; }
+.adm-hold-metrics > div { border:1px solid #d5dfe8; border-radius:8px; padding:12px; display:grid; gap:8px; }
+.adm-hold-metrics small { color:#52677a; }
+.adm-hold-metrics strong { font-size:24px; }
+@media(max-width:540px){.adm-ret-fields{grid-template-columns:1fr;}}
+
+/* ADM-12-D05: retention search and identity. */
+.adm-ret-search { margin-bottom: 16px; }
+.adm-ret-search-controls { display:flex;flex-wrap:wrap;gap:8px;margin-top:6px; }
+.adm-ret-search-controls input { flex:1 1 240px;min-width:0;padding:9px;border:1px solid #bdcad8;border-radius:6px;font:inherit;color:#132c43;background:#fff; }
+.adm-ret-search-controls input:focus-visible { outline:2px solid #36558c;outline-offset:2px; }
+.adm-ret-author { display:block;overflow-wrap:anywhere;margin-bottom:4px; }
+.adm-ret-identity { display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #d5dfe8;overflow-wrap:anywhere; }
+.adm-ret-identity strong { flex:1 1 200px; }
