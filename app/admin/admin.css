@@ -721,3 +721,16 @@
 .adm-ret-author { display:block;overflow-wrap:anywhere;margin-bottom:4px; }
 .adm-ret-identity { display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #d5dfe8;overflow-wrap:anywhere; }
 .adm-ret-identity strong { flex:1 1 200px; }
+
+
+/* ADM-14-C01-B — Infrastructure and budget */
+.adm-inf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-bottom:18px}
+.adm-inf-fields label,.adm-infrastructure .adm-rec-filters label{min-width:0;margin:0;display:grid;gap:7px;align-content:start}
+.adm-inf-fields input,.adm-inf-fields select{width:100%;min-width:0;padding:10px;border:1px solid #bdcad8;border-radius:6px;background:white;color:#132c43;font:inherit}
+.adm-infrastructure input:focus-visible,.adm-infrastructure select:focus-visible{outline:2px solid #36558c;outline-offset:2px}
+.adm-infrastructure .adm-number{font-size:clamp(20px,2.2vw,28px);overflow-wrap:anywhere}
+.adm-infrastructure .adm-rec-filter-actions{margin:12px 0}
+.adm-infrastructure .adm-line{overflow-wrap:anywhere;flex-wrap:wrap}
+.adm-inf-form,.adm-detail-panel{scroll-margin-top:16px}
+.adm-rec-table tbody tr{scroll-margin-top:16px}
+@media(max-width:600px){.adm-inf-fields{grid-template-columns:1fr}}
