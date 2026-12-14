@@ -15,6 +15,8 @@
 
 import "server-only";
 
+import { getAdminEnvironment } from "./admin-environment";
+
 import {
   establishAdministrativeSession,
 } from "./admin-session-service";
@@ -939,7 +941,7 @@ export async function enrollAdminTotpFactor():
       await context.client.auth.mfa.enroll({
         factorType: "totp",
         friendlyName: "MBY Consulting Admin",
-        issuer: "MBY Consulting TEST",
+        issuer: getAdminEnvironment().environment === "production" ? "MBY Consulting PROD" : "MBY Consulting TEST",
       });
 
     if (
