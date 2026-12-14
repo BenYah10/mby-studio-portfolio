@@ -1,4 +1,5 @@
 "use client";
+import {useAdminBusinessEnvironment} from "./admin-business-environment";
 
 /**
  * MBY Consulting - Recommendation detail workspace.
@@ -232,7 +233,8 @@ export default function AdminRecommendationDetail({
   const [revision, setRevision] =
     useState(0);
 
-  const fr = language === "fr";
+  const environment=useAdminBusinessEnvironment();
+ const fr = language === "fr";
 
   useEffect(() => {
 
@@ -324,7 +326,7 @@ export default function AdminRecommendationDetail({
 
         const data =
           parseRecommendationDetail(
-            value.detail
+            value.detail, environment
           );
 
         if (
@@ -361,7 +363,7 @@ export default function AdminRecommendationDetail({
 
     };
 
-  }, [submissionId, language, revision]);
+  }, [submissionId, language, revision, environment]);
 
   function date(value: string | null) {
 

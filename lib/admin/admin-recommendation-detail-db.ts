@@ -6,6 +6,8 @@
  */
 
 import "server-only";
+import { getAdminEnvironment } from "./admin-environment";
+
 
 import { getAdminDb } from "./admin-db";
 
@@ -56,7 +58,7 @@ export async function getRecommendationDetail(
 
   const result =
     parseRecommendationDetail(
-      rows[0].detail
+      rows[0].detail, getAdminEnvironment().environment
     );
 
   if (

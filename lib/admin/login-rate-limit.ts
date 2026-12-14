@@ -15,6 +15,7 @@ import "server-only";
 import { createHmac } from "node:crypto";
 
 import { assertAdminAuthRequest } from "./auth-client";
+import { getAdminAuthConfig } from "./auth-config";
 import { getAdminDb } from "./admin-db";
 
 // ============================================================
@@ -73,7 +74,7 @@ function fingerprint(
   secret: Buffer
 ): string {
   return createHmac("sha256", secret)
-    .update(`mby:admin:test:v1:${scope}:`, "utf8")
+    .update(`mby:admin:${getAdminAuthConfig().environment}:v1:${scope}:`, "utf8")
     .update(value, "utf8")
     .digest("hex");
 }

@@ -16,67 +16,10 @@ import postgres from "postgres";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// ============================================================
-// 1. Authorized database identity - TEST ONLY
-// ============================================================
-
-const TEST_PROJECT_REF = "qnunowufhniuehjbgwsi";
-
-const POOLER_HOST =
-  "aws-0-ca-central-1.pooler.supabase.com";
-
-const ADMIN_ROLE = "mby_admin_login";
-
-// ============================================================
-// 2. Local environment gate
-// ============================================================
-
-function assertAdminDatabaseEnvironment() {
-  if (
-    process.env.NODE_ENV !== "development" ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.MBY_ADMIN_ENVIRONMENT !== "test" ||
-    process.env.MBY_ADMIN_ENABLED !== "1" ||
-    process.env.MBY_ADMIN_LOCAL_DEMO !== "0"
-  ) {
-    throw new Error("Administrative database access disabled.");
-  }
-}
-
-// ============================================================
-// 3. Secure database connection
-// ============================================================
+import { getAdminDatabaseUrl } from "./admin-environment";
 
 function createAdminDb() {
-  assertAdminDatabaseEnvironment();
-
-  const databaseUrl = process.env.MBY_ADMIN_DATABASE_URL;
-
-  if (!databaseUrl) {
-    throw new Error("Administrative database configuration missing.");
-  }
-
-  const connectionUrl = new URL(databaseUrl);
-
-  const expectedUsername =
-    `${ADMIN_ROLE}.${TEST_PROJECT_REF}`;
-
-  if (
-    connectionUrl.protocol !== "postgresql:" ||
-    connectionUrl.hostname !== POOLER_HOST ||
-    connectionUrl.port !== "5432" ||
-    connectionUrl.pathname !== "/postgres" ||
-    decodeURIComponent(connectionUrl.username) !==
-      expectedUsername ||
-    !connectionUrl.password
-  ) {
-    throw new Error("Invalid administrative database identity.");
-  }
-
-  // Prevent external connection option overrides.
-  connectionUrl.search = "";
-  connectionUrl.hash = "";
+  const connectionUrl = getAdminDatabaseUrl();
 
   const supabaseCa = readFileSync(
     join(
@@ -110,7 +53,7 @@ let adminDb:
   | undefined;
 
 export function getAdminDb() {
-  assertAdminDatabaseEnvironment();
+  getAdminDatabaseUrl();
 
   if (!adminDb) {
     adminDb = createAdminDb();

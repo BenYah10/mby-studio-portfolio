@@ -29,8 +29,9 @@ import {
 // 1. Intermediate session contract
 // ============================================================
 
-export const ADMIN_MFA_COOKIE_NAME =
-  "mby-admin-test-mfa";
+import { getAdminCookieName } from "./admin-environment";
+
+export function getAdminMfaCookieName(): string { return getAdminCookieName("mfa"); }
 
 export const ADMIN_MFA_MAX_AGE_SECONDS = 300;
 
@@ -90,7 +91,7 @@ function getAssociatedData(): Buffer {
       VERSION,
       config.url,
       config.origin,
-      ADMIN_MFA_COOKIE_NAME,
+      getAdminMfaCookieName(),
     ].join("|"),
     "utf8"
   );

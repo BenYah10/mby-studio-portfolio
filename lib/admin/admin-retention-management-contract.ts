@@ -1,3 +1,4 @@
+import type { AdminEnvironment } from "./admin-environment-policy";
 /** ADM-12-D02-B — Retention management wire contracts; preserve PostgreSQL timestamp precision. */
 export const actions = ['hold_activate','hold_review','hold_release','publication_review'] as const;
 export const reasons = ['legal_dispute','legal_obligation','security_investigation','consent_dispute','privacy_request','other_justified'] as const;
@@ -28,33 +29,33 @@ export function parseDecisionRequest(v:unknown):DecisionRequest|null{
  return {submissionId:v.submissionId,expectedUpdatedAt:v.expectedUpdatedAt,action:a,reasonCode:v.reasonCode,justification:v.justification,holdReviewDueAt:v.holdReviewDueAt,purgeRiskConfirmed:v.purgeRiskConfirmed,reviewChecks:v.reviewChecks as Checks|null,confirmed:true};
 }
 export type Decision={id:string;actor_id:string;action:Action;reason_code:Reason;justification:string;previous_legal_hold:boolean;new_legal_hold:boolean;retention_due_at:string;previous_review_due_at:string|null;new_review_due_at:string|null;hold_review_due_at:string|null;purge_risk_confirmed:boolean;review_checks:Checks|null;created_at:string};
-export type Detail={environment:'test';asOf:string;submissionId:string;submissionStatus:string;legalHold:boolean;retentionDueAt:string;reviewDueAt:string|null;updatedAt:string;publicationProtected:boolean;holdReviewDueAt:string|null;decisionCount:number;recentDecisions:Decision[]};
-export function parseDetail(v:unknown,id:string):Detail|null{
- if(!record(v)||v.environment!=='test'||!stamp(v.asOf)||v.submissionId!==id||!uuid(v.submissionId)||typeof v.submissionStatus!=='string'||!['pending','under_review','approved','published','rejected','withdrawn'].includes(v.submissionStatus)||!boolean(v.legalHold)||!stamp(v.retentionDueAt)||!nullableStamp(v.reviewDueAt)||!stamp(v.updatedAt)||!boolean(v.publicationProtected)||!nullableStamp(v.holdReviewDueAt)||!count(v.decisionCount)||!Array.isArray(v.recentDecisions)||v.recentDecisions.length!==Math.min(50,v.decisionCount))return null;
+export type Detail={environment:AdminEnvironment;asOf:string;submissionId:string;submissionStatus:string;legalHold:boolean;retentionDueAt:string;reviewDueAt:string|null;updatedAt:string;publicationProtected:boolean;holdReviewDueAt:string|null;decisionCount:number;recentDecisions:Decision[]};
+export function parseDetail(v:unknown,id:string,expectedEnvironment:AdminEnvironment):Detail|null{
+ if(!record(v)||v.environment!==expectedEnvironment||!stamp(v.asOf)||v.submissionId!==id||!uuid(v.submissionId)||typeof v.submissionStatus!=='string'||!['pending','under_review','approved','published','rejected','withdrawn'].includes(v.submissionStatus)||!boolean(v.legalHold)||!stamp(v.retentionDueAt)||!nullableStamp(v.reviewDueAt)||!stamp(v.updatedAt)||!boolean(v.publicationProtected)||!nullableStamp(v.holdReviewDueAt)||!count(v.decisionCount)||!Array.isArray(v.recentDecisions)||v.recentDecisions.length!==Math.min(50,v.decisionCount))return null;
  const ds:Decision[]=[];
  for(const d of v.recentDecisions as unknown[]){
   if(!record(d)||!uuid(d.id)||!uuid(d.actor_id)||!isAction(d.action)||!isReason(d.reason_code,d.action)||!justification(d.justification)||!boolean(d.previous_legal_hold)||!boolean(d.new_legal_hold)||!stamp(d.retention_due_at)||!nullableStamp(d.previous_review_due_at)||!nullableStamp(d.new_review_due_at)||!nullableStamp(d.hold_review_due_at)||!boolean(d.purge_risk_confirmed)||!stamp(d.created_at)||(d.action==='publication_review'?!checks(d.review_checks):d.review_checks!==null))return null;
   ds.push({id:d.id,actor_id:d.actor_id,action:d.action,reason_code:d.reason_code,justification:d.justification,previous_legal_hold:d.previous_legal_hold,new_legal_hold:d.new_legal_hold,retention_due_at:d.retention_due_at,previous_review_due_at:d.previous_review_due_at,new_review_due_at:d.new_review_due_at,hold_review_due_at:d.hold_review_due_at,purge_risk_confirmed:d.purge_risk_confirmed,review_checks:d.review_checks as Checks|null,created_at:d.created_at});
  }
  if(new Set(ds.map(d=>d.id)).size!==ds.length||(!v.legalHold&&v.holdReviewDueAt!==null))return null;
- return {environment:'test',asOf:v.asOf,submissionId:v.submissionId,submissionStatus:v.submissionStatus,legalHold:v.legalHold,retentionDueAt:v.retentionDueAt,reviewDueAt:v.reviewDueAt,updatedAt:v.updatedAt,publicationProtected:v.publicationProtected,holdReviewDueAt:v.holdReviewDueAt,decisionCount:v.decisionCount,recentDecisions:ds};
+ return {environment:expectedEnvironment,asOf:v.asOf,submissionId:v.submissionId,submissionStatus:v.submissionStatus,legalHold:v.legalHold,retentionDueAt:v.retentionDueAt,reviewDueAt:v.reviewDueAt,updatedAt:v.updatedAt,publicationProtected:v.publicationProtected,holdReviewDueAt:v.holdReviewDueAt,decisionCount:v.decisionCount,recentDecisions:ds};
 }
 export const denialCodes=['invalid_request','invalid_reason','unexpected_hold_review_date','unexpected_review_checks','unexpected_purge_confirmation','retention_busy','submission_not_found','stale_submission','hold_already_active','hold_not_active','invalid_hold_review_date','purge_risk_confirmation_required','publication_not_active','review_checks_incomplete'] as const;
 export type DecisionResult={ok:false;code:typeof denialCodes[number];auditId:string}|{ok:true;decisionId:string;auditId:string;submissionId:string;action:Action;legalHold:boolean;retentionDueAt:string;reviewDueAt:string|null;holdReviewDueAt:string|null;updatedAt:string;purgeEligibleAfterDecision:boolean};
-export function parseDecisionResult(v:unknown,r:DecisionRequest):DecisionResult|null{
- if(!record(v)||v.environment!=='test'||!uuid(v.auditId))return null;
+export function parseDecisionResult(v:unknown,r:DecisionRequest,expectedEnvironment:AdminEnvironment):DecisionResult|null{
+ if(!record(v)||v.environment!==expectedEnvironment||!uuid(v.auditId))return null;
  if(v.ok===false&&denialCodes.some(c=>c===v.code))return {ok:false,code:v.code as typeof denialCodes[number],auditId:v.auditId};
  if(v.ok!==true||!uuid(v.decisionId)||v.submissionId!==r.submissionId||v.action!==r.action||!boolean(v.legalHold)||!stamp(v.retentionDueAt)||!nullableStamp(v.reviewDueAt)||!nullableStamp(v.holdReviewDueAt)||!stamp(v.updatedAt)||!boolean(v.purgeEligibleAfterDecision))return null;
  return {ok:true,decisionId:v.decisionId,auditId:v.auditId,submissionId:r.submissionId,action:r.action,legalHold:v.legalHold,retentionDueAt:v.retentionDueAt,reviewDueAt:v.reviewDueAt,holdReviewDueAt:v.holdReviewDueAt,updatedAt:v.updatedAt,purgeEligibleAfterDecision:v.purgeEligibleAfterDecision};
 }
 
 /** ADM-12-D04 — Global hold review counts (mutually exclusive categories). */
-export type HoldSummary={environment:"test";asOf:string;active:number;overdue:number;dueSoon:number;later:number;missing:number};
-export function parseHoldSummary(v:unknown):HoldSummary|null {
- if(!record(v)||v.environment!=="test"||typeof v.asOf!=="string"||!Number.isFinite(Date.parse(v.asOf)))return null;
+export type HoldSummary={environment:AdminEnvironment;asOf:string;active:number;overdue:number;dueSoon:number;later:number;missing:number};
+export function parseHoldSummary(v:unknown,expectedEnvironment:AdminEnvironment):HoldSummary|null {
+ if(!record(v)||v.environment!==expectedEnvironment||typeof v.asOf!=="string"||!Number.isFinite(Date.parse(v.asOf)))return null;
  const keys=["active","overdue","dueSoon","later","missing"] as const;
  const values={} as Record<typeof keys[number],number>;
  for(const k of keys){const n=v[k];if(typeof n!=="number"||!Number.isSafeInteger(n)||n<0)return null;values[k]=n;}
  if(values.active!==values.overdue+values.dueSoon+values.later+values.missing)return null;
- return {environment:"test",asOf:v.asOf,...values};
+ return {environment:expectedEnvironment,asOf:v.asOf,...values};
 }

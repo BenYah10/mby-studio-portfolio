@@ -107,11 +107,7 @@ export async function infrastructurePost(
     const internalOrigin = new URL(request.url).origin;
 
     const localException =
-      process.env.NODE_ENV === "development" &&
-      !process.env.VERCEL &&
-      !process.env.VERCEL_ENV &&
-      process.env.MBY_ADMIN_ENVIRONMENT === "test" &&
-      config.origin === "http://127.0.0.1:3000" &&
+      config.environment === "test" &&
       internalOrigin === "http://localhost:3000";
 
     const fetchSite = request.headers.get("sec-fetch-site");

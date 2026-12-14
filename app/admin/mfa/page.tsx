@@ -24,7 +24,7 @@ import {
 } from "@/lib/admin/auth-config";
 
 import {
-  ADMIN_MFA_COOKIE_NAME,
+  getAdminMfaCookieName,
   decryptIntermediateMfaSession,
 } from "@/lib/admin/mfa-session-crypto";
 
@@ -65,7 +65,7 @@ export default async function AdminMfaPage({
   const store = await cookies();
 
   const matches = store.getAll(
-    ADMIN_MFA_COOKIE_NAME
+    getAdminMfaCookieName()
   );
 
   if (matches.length !== 1) {

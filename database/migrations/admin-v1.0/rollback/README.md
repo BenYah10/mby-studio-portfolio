@@ -1,0 +1,2 @@
+# Rollback R04
+Aucun script destructif. R04 interdit l'exécution. Avant commit futur, rollback transactionnel. Après commit, procédure de récupération indépendante validée et sauvegarde complète obligatoire. Les archives structurelles seules ne contiennent aucune donnée métier. Pour le poste local, l'intégrateur effectue une sauvegarde du package avant remplacement, sans toucher aux fichiers applicatifs ni à Git. Voir rapport rollback-and-preservation.md.

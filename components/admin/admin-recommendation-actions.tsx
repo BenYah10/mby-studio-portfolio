@@ -1,4 +1,5 @@
 "use client";
+import {useAdminBusinessEnvironment} from "./admin-business-environment";
 
 /**
  * MBY Consulting - Administrative moderation controls.
@@ -80,7 +81,8 @@ export default function AdminRecommendationActions({
   onChanged,
 }: Props) {
 
-  const fr = language === "fr";
+  const environment=useAdminBusinessEnvironment();
+ const fr = language === "fr";
 
   const submission = data.submission;
 
@@ -496,11 +498,11 @@ export default function AdminRecommendationActions({
       confirmLabel: fr ? "Confirmer l'approbation" : "Confirm approval",
     },
     publish: {
-      title: fr ? "Confirmer la publication Test" : "Confirm TEST publication",
-      description: fr ? "Publier les informations prévisualisées dans Supabase Test ?" : "Publish the previewed information in Supabase TEST?",
+      title: fr ? `Confirmer la publication ${environment === "test" ? "Test" : "Production"}` : `Confirm ${environment === "test" ? "TEST" : "PRODUCTION"} publication`,
+      description: fr ? `Publier les informations prévisualisées dans Supabase ${environment === "test" ? "Test" : "Production"} ?` : `Publish the previewed information in Supabase ${environment === "test" ? "TEST" : "PRODUCTION"}?`,
       consequences: [fr ? "Seules les informations autorisées et prévisualisées seront publiées." : "Only authorized, previewed information will be published."],
-      warning: fr ? "Vérifiez le dossier et la prévisualisation avant de confirmer." : "Check the record and preview before confirming.",
-      confirmLabel: fr ? "Confirmer la publication Test" : "Confirm TEST publication",
+      warning: environment === "production" ? (fr ? "Publication réelle sur le site public : un événement de notification sera mis en file. Vérifiez le dossier avant de confirmer." : "Live public publication: a notification event will be queued. Verify the record before confirming.") : (fr ? "Vérifiez le dossier et la prévisualisation avant de confirmer." : "Check the record and preview before confirming."),
+      confirmLabel: fr ? `Confirmer la publication ${environment === "test" ? "Test" : "Production"}` : `Confirm ${environment === "test" ? "TEST" : "PRODUCTION"} publication`,
     },
     reject: {
       title: fr ? "Confirmer le rejet" : "Confirm rejection",
@@ -516,7 +518,7 @@ export default function AdminRecommendationActions({
         ? (fr ? "La recommandation ne sera plus publiée dans cet environnement." : "The recommendation will no longer be published in this environment.")
         : (fr ? "Le dossier ne pourra plus être publié depuis le dashboard." : "The record can no longer be published from the dashboard."), retentionNotice,
         fr ? "Le retrait sera enregistré dans l'historique administratif." : "The withdrawal will be recorded in the administrative history."],
-      warning: terminalWarning,
+      warning: environment === "production" && submission.status === "published" ? (fr ? "Retrait du site public et mise en file d’un événement de notification. " : "Removal from public site and queuing of a notification event. ") + terminalWarning : terminalWarning,
       confirmLabel: fr ? "Confirmer le retrait" : "Confirm withdrawal",
     },
   };
@@ -798,8 +800,8 @@ export default function AdminRecommendationActions({
                 onClick={() => void moderate("publish")}
               >
                 {fr
-                  ? "Publier la recommandation Test"
-                  : "Publish TEST recommendation"}
+                  ? `Publier la recommandation ${environment === "test" ? "Test" : "Production"}`
+                  : `Publish ${environment === "test" ? "TEST" : "PRODUCTION"} recommendation`}
               </button>
 
             </section>
@@ -814,8 +816,8 @@ export default function AdminRecommendationActions({
 
         <p>
           {fr
-            ? "Cette recommandation possède le statut Publiée dans Supabase Test."
-            : "This recommendation has Published status in Supabase TEST."}
+            ? `Cette recommandation possède le statut Publiée dans Supabase ${environment === "test" ? "Test" : "Production"}.`
+            : `This recommendation has Published status in Supabase ${environment === "test" ? "TEST" : "PRODUCTION"}.`}
         </p>
 
       )}

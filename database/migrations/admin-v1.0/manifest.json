@@ -1,0 +1,50 @@
+{
+  "name": "administration-v1.0-postgresql-differential",
+  "version": "ADM-15-C08-CHATGPT-R04",
+  "status": "CONSOLIDATED_PROTECTED_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+  "branch": "feature/adm-ui-dashboard-v1",
+  "checkpoint": "cdc500e73a76b91fbb2f38363e82a332403768c1",
+  "productionProjectReferenceExpected": "qlhiygprhsezgcjlhvup",
+  "authorization": "BR-DEPLOY-01 READ ONLY",
+  "sqlExecution": "NOT_AUTHORIZED",
+  "productionDeployment": "NO_GO",
+  "dynamicSqlValidation": "NOT_PERFORMED",
+  "components": [
+    "20_roles_and_memberships.sql",
+    "30_admin_schema.sql",
+    "40_admin_tables.sql",
+    "50_private_schema_delta.sql",
+    "60_constraints_and_indexes.sql",
+    "70_functions.sql",
+    "80_triggers.sql",
+    "90_rls_and_privileges.sql"
+  ],
+  "orchestrator": "migration/00_structure_atomic_candidate.sql",
+  "metrics": {
+    "adminTables": 17,
+    "adminFunctions": 74,
+    "privateFunctionsPreserved": 18,
+    "privateFunctionsAddedCandidate": 1,
+    "apiExecute": 42,
+    "adminPolicies": 23,
+    "privatePoliciesAdded": 9,
+    "adminTriggers": 2,
+    "rbacRoles": 4,
+    "rbacPermissions": 18,
+    "rbacAssociations": 31,
+    "infrastructureServices": 8,
+    "infrastructureTariffs": 7,
+    "adminChecks": 77,
+    "adminSeparateConstraints": 44,
+    "adminConstraintsExpected": 121,
+    "adminExplicitIndexes": 23,
+    "adminIndexesExpected": 47
+  },
+  "sources": {
+    "testSqlSha256": "66ba2db72ed7a7bad97ceaa28f7e7210a0d5c65c6e36eda7fd383dedc9146edf",
+    "productionSqlSha256": "f3f0f6c498f5e1eaff7eefda28ada2d22978a7dcc9339792848e21575d85d74c",
+    "testDependenciesSha256": "4fc7e2dc73094e79cff12cb78fb3430c775bb1cba558f89e651af3e24ef1eeaf",
+    "productionDependenciesSha256": "70901f9ea8ced4bcf0d5a76447d9aedbcff5fbcbdc98ae12ff91f1d58919426b"
+  },
+  "packageFileCount": 36
+}

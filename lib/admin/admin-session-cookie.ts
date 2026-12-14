@@ -15,36 +15,16 @@ import {
 } from "next/headers";
 
 import {
-  isAdminAuthEnabled
+  getAdminAuthConfig
 } from "./auth-config";
 
 import {
   isAdminSessionHandle
 } from "./admin-session-crypto";
 
-export const ADMIN_SESSION_COOKIE_NAME =
-  "mby-admin-test-session";
-
-const LOCAL_HOST = "127.0.0.1:3000";
-const LOCAL_ORIGIN = "http://127.0.0.1:3000";
+import { getAdminCookieName } from "./admin-environment";
 
 const MAX_SESSION_MS = 8 * 60 * 60 * 1000;
-
-/**
- * Require the isolated authentication environment.
- */
-function assertLocalEnvironment(): void {
-
-  if (
-    !isAdminAuthEnabled() ||
-    process.env.NODE_ENV !== "development" ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV
-  ) {
-    throw new Error("Administrative cookie unavailable");
-  }
-
-}
 
 /**
  * Cookie reads require the exact configured local host.
@@ -54,12 +34,12 @@ function assertLocalEnvironment(): void {
  */
 async function assertReadRequest(): Promise<void> {
 
-  assertLocalEnvironment();
+  const config = getAdminAuthConfig();
 
   const requestHeaders = await headers();
 
   if (
-    requestHeaders.get("host") !== LOCAL_HOST
+    requestHeaders.get("host") !== new URL(config.origin).host
   ) {
     throw new Error("Invalid administrative request host");
   }
@@ -68,7 +48,7 @@ async function assertReadRequest(): Promise<void> {
 
   if (
     origin !== null &&
-    origin !== LOCAL_ORIGIN
+    origin !== config.origin
   ) {
     throw new Error("Invalid administrative request origin");
   }
@@ -82,13 +62,13 @@ async function assertReadRequest(): Promise<void> {
  */
 async function assertMutationRequest(): Promise<void> {
 
-  assertLocalEnvironment();
+  const config = getAdminAuthConfig();
 
   const requestHeaders = await headers();
 
   if (
-    requestHeaders.get("host") !== LOCAL_HOST ||
-    requestHeaders.get("origin") !== LOCAL_ORIGIN
+    requestHeaders.get("host") !== new URL(config.origin).host ||
+    requestHeaders.get("origin") !== config.origin
   ) {
     throw new Error("Invalid administrative mutation origin");
   }
@@ -126,7 +106,7 @@ export async function readAdminSessionHandle():
           : part.slice(0, separator)
       ).trim();
 
-      return name === ADMIN_SESSION_COOKIE_NAME;
+      return name === getAdminCookieName("session");
 
     });
 
@@ -137,7 +117,7 @@ export async function readAdminSessionHandle():
   const store = await cookies();
 
   const values = store.getAll(
-    ADMIN_SESSION_COOKIE_NAME
+    getAdminCookieName("session")
   );
 
   if (values.length !== 1) {
@@ -188,12 +168,12 @@ export async function writeAdminSessionCookie(
   const store = await cookies();
 
   store.set(
-    ADMIN_SESSION_COOKIE_NAME,
+    getAdminCookieName("session"),
     handle,
     {
       httpOnly: true,
       sameSite: "strict",
-      secure: false,
+      secure: getAdminAuthConfig().secure,
       path: "/admin",
       expires: new Date(deadline)
     }
@@ -215,12 +195,12 @@ export async function clearAdminSessionCookie():
   const store = await cookies();
 
   store.set(
-    ADMIN_SESSION_COOKIE_NAME,
+    getAdminCookieName("session"),
     "",
     {
       httpOnly: true,
       sameSite: "strict",
-      secure: false,
+      secure: getAdminAuthConfig().secure,
       path: "/admin",
       expires: new Date(0),
       maxAge: 0

@@ -19,6 +19,8 @@ import {
   isAdminAuthEnabled,
 } from "@/lib/admin/auth-config";
 
+import { isAdminPageRequestAllowed, isAdminDemoEnabled } from "@/lib/admin/admin-environment";
+
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -34,19 +36,12 @@ export default async function AdminLoginPage() {
 
   // Strict local TEST boundary.
 
-  if (
-    process.env.NODE_ENV !== "development" ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.MBY_ADMIN_ENVIRONMENT !== "test" ||
-    requestHeaders.get("host") !== "127.0.0.1:3000"
-  ) {
+  if (!isAdminPageRequestAllowed(requestHeaders.get("host"), requestHeaders.get("origin"))) {
     notFound();
   }
 
   const demonstrationMode =
-    process.env.MBY_ADMIN_ENABLED === "0" &&
-    process.env.MBY_ADMIN_LOCAL_DEMO === "1";
+    isAdminDemoEnabled();
 
   const authenticationMode =
     isAdminAuthEnabled();

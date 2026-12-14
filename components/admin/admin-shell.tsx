@@ -1,4 +1,5 @@
 'use client';
+import {useAdminBusinessEnvironment} from "./admin-business-environment";
 /** D02 — isolated, fictional UI. No API calls or real mutations. */
 import { useEffect, useState } from 'react';
 import { LayoutDashboard, MessageSquare, Mail, Bell, History, Archive, Server, Shield, Settings, Menu } from 'lucide-react';
@@ -22,6 +23,7 @@ const copy = {
  en:{nav:['Overview','Recommendations','Contact','Notifications','History','Retention','Infrastructure','Security','Settings'],private:'Private administration',demo:'LOCAL DEMO — FICTIONAL DATA',off:'Public contact disabled',intro:'Administrative oversight',cards:['Published recommendations','Contact requests','Recommendations status','Contact form'],values:['4','3','Demo','OFF'],modules:'Operational modules',services:'Technical services',budget:'Reference monthly budget',prefs:'Display preferences',zone:'Display time zone',language:'Administration language',flags:'Read-only flags',future:'Not subscribed',pending:'Module to be implemented in a later work package. No real operations available.',sample:'Fictional timestamp',menu:'Navigation',status:'Session display preferences only',local:'No production access',planned:'Planned',save:'Apply',reset:'Reset'}
 } as const;
 export default function AdminShell(){
+ const environment=useAdminBusinessEnvironment();
  const [section,setSection]=useState(0); const [demoLang,setDemoLang]=useState<Language>('fr');
   const session = useAdminSessionPresentation();
   const lang = session?.language ?? demoLang;
@@ -31,7 +33,7 @@ export default function AdminShell(){
     lang
   ); const [zone,setZone]=useState<Zone>('America/Toronto'); const [open,setOpen]=useState(false); const t=copy[lang];
  useEffect(()=>{document.documentElement.lang=lang;},[lang]);
- return <div className="adm-shell"><aside className={'adm-sidebar '+(open?'adm-open':'')}><div className="adm-brand">MBY Consulting<small>{t.private}</small></div><nav aria-label={t.menu}>{t.nav.map((name,i)=>{const Icon=icons[i];return <button key={i} type="button" aria-current={section===i?'page':undefined} onClick={()=>{setSection(i);setOpen(false);}}><Icon size={18}/>{name}</button>})}</nav><p className="adm-local">{t.local}</p></aside><div className="adm-main"><header><button className="adm-menu" aria-label={t.menu} aria-expanded={open} onClick={()=>setOpen(!open)}><Menu/></button><strong>MBY Consulting / {lang==='fr'?'Administration':'Administration'}</strong><div className="adm-header-actions">
+ return <div className="adm-shell"><aside className={'adm-sidebar '+(open?'adm-open':'')}><div className="adm-brand">MBY Consulting<small>{t.private}</small></div><nav aria-label={t.menu}>{t.nav.map((name,i)=>{const Icon=icons[i];return <button key={i} type="button" aria-current={section===i?'page':undefined} onClick={()=>{setSection(i);setOpen(false);}}><Icon size={18}/>{name}</button>})}</nav><p className="adm-local">{environment === "test" ? t.local : "Production"}</p></aside><div className="adm-main"><header><button className="adm-menu" aria-label={t.menu} aria-expanded={open} onClick={()=>setOpen(!open)}><Menu/></button><strong>MBY Consulting / {lang==='fr'?'Administration':'Administration'}</strong><div className="adm-header-actions">
   <a
     className="adm-portfolio-link"
     href={`/${lang}/`}
@@ -46,7 +48,7 @@ export default function AdminShell(){
 
     <>
       <span className="adm-session-tag">
-        AAL2 — Test
+        AAL2 — {environment === "test" ? "Test" : "Production"}
       </span>
 
       <button
@@ -69,8 +71,8 @@ export default function AdminShell(){
 </div></header><main><div className="adm-banner">
     {session
       ? lang === "fr"
-        ? "ENVIRONNEMENT TEST — DONNÉES SUPABASE"
-        : "TEST ENVIRONMENT — SUPABASE DATA"
+        ? `ENVIRONNEMENT ${environment.toUpperCase()} — DONNÉES SUPABASE`
+        : `${environment.toUpperCase()} ENVIRONMENT — SUPABASE DATA`
       : t.demo}
   </div>
 

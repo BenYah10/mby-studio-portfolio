@@ -68,7 +68,7 @@ export async function createAdminAuthClient() {
 
         // Local HTTP development only.
         // Production must use HTTPS and Secure cookies.
-        secure: false,
+        secure: config.secure,
       },
 
       cookies: {
@@ -98,7 +98,7 @@ export async function createAdminAuthClient() {
               path: "/admin",
               httpOnly: true,
               sameSite: "strict",
-              secure: false,
+              secure: config.secure,
             });
           }
         },

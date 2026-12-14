@@ -17,7 +17,7 @@ import "server-only";
 import { cookies } from "next/headers";
 
 import {
-  ADMIN_MFA_COOKIE_NAME,
+  getAdminMfaCookieName,
   decryptIntermediateMfaSession,
 } from "./mfa-session-crypto";
 
@@ -93,7 +93,7 @@ export async function authenticateForMfa(
     const store = await cookies();
 
     const existingCookies =
-      store.getAll(ADMIN_MFA_COOKIE_NAME);
+      store.getAll(getAdminMfaCookieName());
 
     if (existingCookies.length > 0) {
 

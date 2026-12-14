@@ -1,4 +1,5 @@
 "use client";
+import {useAdminBusinessEnvironment} from "./admin-business-environment";
 
 /**
  * MBY Consulting - Administrative recommendation workspace.
@@ -364,7 +365,8 @@ export default function AdminRecommendations({
   model,
 }: WorkspaceProps) {
 
-  const fr = language === "fr";
+  const environment=useAdminBusinessEnvironment();
+ const fr = language === "fr";
 
   const labels = statusLabels[language];
 
@@ -624,8 +626,8 @@ export default function AdminRecommendations({
         {model.loading && (
           <p role="status">
             {fr
-              ? "Chargement des données Supabase Test..."
-              : "Loading Supabase Test data..."}
+              ? `Chargement des données Supabase ${environment === "test" ? "Test" : "Production"}...`
+              : `Loading Supabase ${environment === "test" ? "Test" : "Production"} data...`}
           </p>
         )}
 
@@ -836,8 +838,8 @@ export default function AdminRecommendations({
         <p className="adm-rec-notice">
 
           {fr
-            ? "Supabase Test — gestion administrative sécurisée."
-            : "Supabase Test — secure administrative management."}
+            ? `Supabase ${environment === "test" ? "Test" : "Production"} — gestion administrative sécurisée.`
+            : `Supabase ${environment === "test" ? "Test" : "Production"} — secure administrative management.`}
 
         </p>
 

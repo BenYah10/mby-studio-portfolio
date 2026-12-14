@@ -1,3 +1,4 @@
+import type { AdminEnvironment } from "./admin-environment-policy";
 /**
  * MBY Consulting - Recommendation detail contract.
  *
@@ -154,7 +155,7 @@ function list<T>(
 }
 
 export function parseRecommendationDetail(
-  value: unknown
+  value: unknown, expectedEnvironment: AdminEnvironment
 ) {
 
   const root = object(value);
@@ -162,8 +163,8 @@ export function parseRecommendationDetail(
   const s = object(root.submission);
   const r = object(root.retention);
 
-  if (s.isTest !== true) {
-    throw new Error("Non-test detail prohibited");
+  if (s.isTest !== (expectedEnvironment === "test")) {
+    throw new Error("Cross-environment detail prohibited");
   }
 
   return {
@@ -184,7 +185,7 @@ export function parseRecommendationDetail(
       status: status(s.status),
       createdAt: timestamp(s.createdAt),
       updatedAt: timestamp(s.updatedAt),
-      isTest: true as const,
+      isTest: expectedEnvironment === "test",
     },
 
     retention: {

@@ -36,7 +36,7 @@ import {
 } from "./auth-identity";
 
 import {
-  ADMIN_MFA_COOKIE_NAME,
+  getAdminMfaCookieName,
   ADMIN_MFA_MAX_AGE_SECONDS,
   createIntermediateMfaSession,
   encryptIntermediateMfaSession,
@@ -142,7 +142,7 @@ function cookieOptions(maxAge: number) {
     // Strictly limited to local HTTP development.
     // HTTPS deployment requires Secure cookies.
 
-    secure: false,
+    secure: getAdminAuthConfig().secure,
     maxAge,
   };
 
@@ -228,7 +228,7 @@ export async function writeIntermediateMfaCookie(
   const store = await cookies();
 
   store.set(
-    ADMIN_MFA_COOKIE_NAME,
+    getAdminMfaCookieName(),
     encrypted,
     cookieOptions(remaining)
   );
@@ -246,7 +246,7 @@ export async function readIntermediateMfaContext() {
   const store = await cookies();
 
   const matches = store.getAll(
-    ADMIN_MFA_COOKIE_NAME
+    getAdminMfaCookieName()
   );
 
   // Reject ambiguous or duplicate cookies.
@@ -343,7 +343,7 @@ export async function clearIntermediateMfaCookie():
   const store = await cookies();
 
   store.set(
-    ADMIN_MFA_COOKIE_NAME,
+    getAdminMfaCookieName(),
     "",
     {
       ...cookieOptions(0),

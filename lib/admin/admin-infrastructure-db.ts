@@ -1,4 +1,6 @@
 import "server-only";
+import { getAdminEnvironment } from "./admin-environment";
+
 
 import { getAdminDb } from "./admin-db";
 
@@ -152,7 +154,7 @@ export async function executeInfrastructure(
     return null;
   }
 
-  if (!record(result) || result.environment !== "test") {
+  if (!record(result) || result.environment !== getAdminEnvironment().environment) {
     throw new Error("Invalid environment response");
   }
 

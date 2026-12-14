@@ -1,0 +1,4 @@
+# Initialisation indépendante R04
+130 : les 4 rôles métier, 18 permissions et 31 associations proviennent du bloc RBAC TEST, vérifié par SHA256. Aucun compte importé.
+140 : huit services, sept tarifs, trois montants NULL. Candidat financier non approuvé. Date d'effet de l'initialisation = transaction_timestamp() (choix proposé, non validé); aucune date d'effet de recette copiée. Les dates de renouvellement connues restent NULL. Les colonnes optionnelles non présentes dans l'extraction (notes, URL, acteur) restent NULL. Aucune dépense. Le montant annualisé candidat = 12 × 76,25 + 19 = 934 CAD. L'approbation explicite et la recette des KPI sont requises.
+150 : procédure d'identité/MFA encore bloquée. Aucun UUID ou secret TEST. Tous les scripts ont une exception bloquante et ROLLBACK. Ne pas exécuter.

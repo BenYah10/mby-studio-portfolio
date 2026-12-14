@@ -17,14 +17,9 @@ import {
 } from "node:crypto";
 
 import {
-  isAdminAuthEnabled
+  isAdminAuthEnabled,
+  getAdminAuthConfig
 } from "./auth-config";
-
-const PROJECT_URL =
-  "https://qnunowufhniuehjbgwsi.supabase.co";
-
-const ADMIN_ORIGIN =
-  "http://127.0.0.1:3000";
 
 const ENVELOPE_VERSION = "v1";
 
@@ -177,7 +172,7 @@ export function hashAdminSessionHandle(
   }
 
   return createHash("sha256")
-    .update("mby:admin:test:session-handle:v1:")
+    .update(`mby:admin:${getAdminAuthConfig().environment}:session-handle:v1:`)
     .update(handle, "utf8")
     .digest("hex");
 
@@ -210,8 +205,8 @@ function createAssociatedData(
     JSON.stringify([
       "mby-admin-session-credentials",
       ENVELOPE_VERSION,
-      PROJECT_URL,
-      ADMIN_ORIGIN,
+      getAdminAuthConfig().url,
+      getAdminAuthConfig().origin,
       binding.userId.toLowerCase(),
       binding.authSessionId.toLowerCase(),
       binding.handleHash,

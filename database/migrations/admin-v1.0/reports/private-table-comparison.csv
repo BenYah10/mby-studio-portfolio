@@ -1,0 +1,88 @@
+﻿table,column,test_definition,production_definition,decision
+collection_policy,consent_version,consent_version text NOT NULL,consent_version text NOT NULL,PRESERVE_PROD
+collection_policy,retention_days,retention_days integer NOT NULL,retention_days integer NOT NULL,PRESERVE_PROD
+collection_policy,singleton,singleton boolean NOT NULL,singleton boolean NOT NULL,PRESERVE_PROD
+consent_catalog,consent_type,consent_type text NOT NULL,consent_type text NOT NULL,PRESERVE_PROD
+consent_catalog,locale,locale text NOT NULL,locale text NOT NULL,PRESERVE_PROD
+consent_catalog,notice,notice text NOT NULL,notice text NOT NULL,PRESERVE_PROD
+consent_catalog,required,required boolean NOT NULL,required boolean NOT NULL,PRESERVE_PROD
+published_recommendations,display_industry_sector,display_industry_sector text,display_industry_sector text,PRESERVE_PROD
+published_recommendations,display_name,display_name text NOT NULL,display_name text NOT NULL,PRESERVE_PROD
+published_recommendations,display_organization,display_organization text,display_organization text,PRESERVE_PROD
+published_recommendations,display_relationship_en,display_relationship_en text,display_relationship_en text,PRESERVE_PROD
+published_recommendations,display_relationship_fr,display_relationship_fr text,display_relationship_fr text,PRESERVE_PROD
+published_recommendations,display_role,display_role text,display_role text NOT NULL,PRESERVE_PROD
+published_recommendations,id,id uuid DEFAULT gen_random_uuid() NOT NULL,id uuid DEFAULT gen_random_uuid() NOT NULL,PRESERVE_PROD
+published_recommendations,linkedin_url,linkedin_url text,linkedin_url text,PRESERVE_PROD
+published_recommendations,original_language,original_language text NOT NULL,original_language text NOT NULL,PRESERVE_PROD
+published_recommendations,original_version_id,original_version_id uuid NOT NULL,original_version_id uuid NOT NULL,PRESERVE_PROD
+published_recommendations,publication_status,publication_status text DEFAULT 'inactive'::text NOT NULL,publication_status text DEFAULT 'inactive'::text NOT NULL,PRESERVE_PROD
+published_recommendations,published_at,published_at timestamp with time zone,published_at timestamp with time zone,PRESERVE_PROD
+published_recommendations,submission_id,submission_id uuid NOT NULL,submission_id uuid NOT NULL,PRESERVE_PROD
+published_recommendations,translation_version_id,translation_version_id uuid,translation_version_id uuid,PRESERVE_PROD
+published_recommendations,unpublished_at,unpublished_at timestamp with time zone,unpublished_at timestamp with time zone,PRESERVE_PROD
+recommendation_consents,approved_value,approved_value text,approved_value text,PRESERVE_PROD
+recommendation_consents,consent_notice,consent_notice text NOT NULL,consent_notice text NOT NULL,PRESERVE_PROD
+recommendation_consents,consent_type,consent_type text NOT NULL,consent_type text NOT NULL,PRESERVE_PROD
+recommendation_consents,consent_version,consent_version text NOT NULL,consent_version text NOT NULL,PRESERVE_PROD
+recommendation_consents,evidence_source,evidence_source text NOT NULL,evidence_source text NOT NULL,PRESERVE_PROD
+recommendation_consents,id,id uuid DEFAULT gen_random_uuid() NOT NULL,id uuid DEFAULT gen_random_uuid() NOT NULL,PRESERVE_PROD
+recommendation_consents,is_granted,is_granted boolean NOT NULL,is_granted boolean NOT NULL,PRESERVE_PROD
+recommendation_consents,recorded_at,recorded_at timestamp with time zone DEFAULT now() NOT NULL,recorded_at timestamp with time zone DEFAULT now() NOT NULL,PRESERVE_PROD
+recommendation_consents,submission_id,submission_id uuid NOT NULL,submission_id uuid NOT NULL,PRESERVE_PROD
+recommendation_consents,version_id,version_id uuid,version_id uuid,PRESERVE_PROD
+recommendation_notification_control,enabled,,enabled boolean DEFAULT false NOT NULL,PRESERVE_PROD
+recommendation_notification_control,singleton,,singleton boolean DEFAULT true NOT NULL,PRESERVE_PROD
+recommendation_notification_outbox,attempt_count,attempt_count integer DEFAULT 0 NOT NULL,attempt_count integer DEFAULT 0 NOT NULL,PRESERVE_PROD
+recommendation_notification_outbox,created_at,created_at timestamp with time zone DEFAULT now() NOT NULL,created_at timestamp with time zone DEFAULT now() NOT NULL,PRESERVE_PROD
+recommendation_notification_outbox,event_type,event_type text NOT NULL,event_type text NOT NULL,PRESERVE_PROD
+recommendation_notification_outbox,id,id uuid DEFAULT gen_random_uuid() NOT NULL,id uuid DEFAULT gen_random_uuid() NOT NULL,PRESERVE_PROD
+recommendation_notification_outbox,last_error_code,last_error_code text,last_error_code text,PRESERVE_PROD
+recommendation_notification_outbox,locale,locale text NOT NULL,locale text NOT NULL,PRESERVE_PROD
+recommendation_notification_outbox,next_attempt_at,next_attempt_at timestamp with time zone DEFAULT now(),next_attempt_at timestamp with time zone DEFAULT now(),PRESERVE_PROD
+recommendation_notification_outbox,processing_started_at,processing_started_at timestamp with time zone,processing_started_at timestamp with time zone,PRESERVE_PROD
+recommendation_notification_outbox,processing_token,processing_token uuid,processing_token uuid,PRESERVE_PROD
+recommendation_notification_outbox,provider_message_id,provider_message_id text,provider_message_id text,PRESERVE_PROD
+recommendation_notification_outbox,sent_at,sent_at timestamp with time zone,sent_at timestamp with time zone,PRESERVE_PROD
+recommendation_notification_outbox,status,status text DEFAULT 'pending'::text NOT NULL,status text DEFAULT 'pending'::text NOT NULL,PRESERVE_PROD
+recommendation_notification_outbox,submission_id,submission_id uuid NOT NULL,submission_id uuid NOT NULL,PRESERVE_PROD
+recommendation_notification_outbox,updated_at,updated_at timestamp with time zone DEFAULT now() NOT NULL,updated_at timestamp with time zone DEFAULT now() NOT NULL,PRESERVE_PROD
+recommendation_reviews,action,action text NOT NULL,action text NOT NULL,PRESERVE_PROD
+recommendation_reviews,id,id uuid DEFAULT gen_random_uuid() NOT NULL,id uuid DEFAULT gen_random_uuid() NOT NULL,PRESERVE_PROD
+recommendation_reviews,internal_note,internal_note text,internal_note text,PRESERVE_PROD
+recommendation_reviews,new_status,new_status text,new_status text,PRESERVE_PROD
+recommendation_reviews,previous_status,previous_status text,previous_status text,PRESERVE_PROD
+recommendation_reviews,reason_code,reason_code text,reason_code text,PRESERVE_PROD
+recommendation_reviews,reviewed_at,reviewed_at timestamp with time zone DEFAULT now() NOT NULL,reviewed_at timestamp with time zone DEFAULT now() NOT NULL,PRESERVE_PROD
+recommendation_reviews,reviewed_by,reviewed_by text NOT NULL,reviewed_by text NOT NULL,PRESERVE_PROD
+recommendation_reviews,submission_id,submission_id uuid NOT NULL,submission_id uuid NOT NULL,PRESERVE_PROD
+recommendation_submissions,author_email,author_email text NOT NULL,author_email text NOT NULL,PRESERVE_PROD
+recommendation_submissions,author_full_name,author_full_name text NOT NULL,author_full_name text NOT NULL,PRESERVE_PROD
+recommendation_submissions,created_at,created_at timestamp with time zone DEFAULT now() NOT NULL,created_at timestamp with time zone DEFAULT now() NOT NULL,PRESERVE_PROD
+recommendation_submissions,id,id uuid DEFAULT gen_random_uuid() NOT NULL,id uuid DEFAULT gen_random_uuid() NOT NULL,PRESERVE_PROD
+recommendation_submissions,industry_sector,industry_sector text,industry_sector text,PRESERVE_PROD
+recommendation_submissions,is_test,is_test boolean DEFAULT true NOT NULL,is_test boolean DEFAULT false NOT NULL,PRESERVE_PROD
+recommendation_submissions,legal_hold,legal_hold boolean DEFAULT false NOT NULL,legal_hold boolean DEFAULT false NOT NULL,PRESERVE_PROD
+recommendation_submissions,linkedin_url,linkedin_url text NOT NULL,linkedin_url text NOT NULL,PRESERVE_PROD
+recommendation_submissions,organization_name,organization_name text,organization_name text,PRESERVE_PROD
+recommendation_submissions,original_language,original_language text NOT NULL,original_language text NOT NULL,PRESERVE_PROD
+recommendation_submissions,professional_relationship,professional_relationship text NOT NULL,professional_relationship text NOT NULL,PRESERVE_PROD
+recommendation_submissions,professional_role,professional_role text NOT NULL,professional_role text NOT NULL,PRESERVE_PROD
+recommendation_submissions,rejected_at,rejected_at timestamp with time zone,rejected_at timestamp with time zone,PRESERVE_PROD
+recommendation_submissions,retention_due_at,retention_due_at timestamp with time zone NOT NULL,retention_due_at timestamp with time zone NOT NULL,PRESERVE_PROD
+recommendation_submissions,review_due_at,review_due_at timestamp with time zone,review_due_at timestamp with time zone,PRESERVE_PROD
+recommendation_submissions,submission_status,submission_status text DEFAULT 'pending'::text NOT NULL,submission_status text DEFAULT 'pending'::text NOT NULL,PRESERVE_PROD
+recommendation_submissions,updated_at,updated_at timestamp with time zone DEFAULT now() NOT NULL,updated_at timestamp with time zone DEFAULT now() NOT NULL,PRESERVE_PROD
+recommendation_submissions,withdrawn_at,withdrawn_at timestamp with time zone,withdrawn_at timestamp with time zone,PRESERVE_PROD
+recommendation_versions,content,content text NOT NULL,content text NOT NULL,PRESERVE_PROD
+recommendation_versions,created_at,created_at timestamp with time zone DEFAULT now() NOT NULL,created_at timestamp with time zone DEFAULT now() NOT NULL,PRESERVE_PROD
+recommendation_versions,id,id uuid DEFAULT gen_random_uuid() NOT NULL,id uuid DEFAULT gen_random_uuid() NOT NULL,PRESERVE_PROD
+recommendation_versions,language,language text NOT NULL,language text NOT NULL,PRESERVE_PROD
+recommendation_versions,source_version_id,source_version_id uuid,source_version_id uuid,PRESERVE_PROD
+recommendation_versions,submission_id,submission_id uuid NOT NULL,submission_id uuid NOT NULL,PRESERVE_PROD
+recommendation_versions,version_number,version_number integer NOT NULL,version_number integer NOT NULL,PRESERVE_PROD
+recommendation_versions,version_type,version_type text NOT NULL,version_type text NOT NULL,PRESERVE_PROD
+retention_audit,deleted_count,deleted_count integer NOT NULL,deleted_count integer NOT NULL,PRESERVE_PROD
+retention_audit,event_at,event_at timestamp with time zone DEFAULT now() NOT NULL,event_at timestamp with time zone DEFAULT now() NOT NULL,PRESERVE_PROD
+retention_audit,event_type,event_type text NOT NULL,event_type text NOT NULL,PRESERVE_PROD
+retention_audit,id,id uuid DEFAULT gen_random_uuid() NOT NULL,id uuid DEFAULT gen_random_uuid() NOT NULL,PRESERVE_PROD

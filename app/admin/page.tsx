@@ -7,6 +7,7 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
+import { AdminBusinessEnvironment } from "@/components/admin/admin-business-environment";
 import AdminShell from "@/components/admin/admin-shell";
 import AdminSessionBoundary from "@/components/admin/admin-session-boundary";
 
@@ -18,6 +19,8 @@ import {
 import {
   requireAdminPageAccess,
 } from "@/lib/admin/admin-access";
+
+import { isAdminPageRequestAllowed, isAdminDemoEnabled } from "@/lib/admin/admin-environment";
 
 export const dynamic = "force-dynamic";
 
@@ -31,22 +34,15 @@ export default async function AdminPage({
 
   const requestHeaders = await headers();
 
-  if (
-    process.env.NODE_ENV !== "development" ||
-    process.env.VERCEL ||
-    process.env.VERCEL_ENV ||
-    process.env.MBY_ADMIN_ENVIRONMENT !== "test" ||
-    requestHeaders.get("host") !== "127.0.0.1:3000"
-  ) {
+  if (!isAdminPageRequestAllowed(requestHeaders.get("host"), requestHeaders.get("origin"))) {
     notFound();
   }
 
   const demo =
-    process.env.MBY_ADMIN_ENABLED === "0" &&
-    process.env.MBY_ADMIN_LOCAL_DEMO === "1";
+    isAdminDemoEnabled();
 
   if (demo) {
-    return <AdminShell />;
+    return <AdminBusinessEnvironment environment="test"><AdminShell /></AdminBusinessEnvironment>;
   }
 
   if (!isAdminAuthEnabled()) {
@@ -77,7 +73,7 @@ export default async function AdminPage({
       idleExpiresAt={access.session.idleExpiresAt.getTime()}
       tokenExpiresAt={access.identity.expiresAt * 1000}
     >
-      <AdminShell />
+      <AdminBusinessEnvironment environment={getAdminAuthConfig().environment}><AdminShell /></AdminBusinessEnvironment>
     </AdminSessionBoundary>
   );
 
