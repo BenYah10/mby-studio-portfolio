@@ -2,7 +2,7 @@
 export type AdminEnvironment = "test" | "production";
 export type EnvironmentVariables = Readonly<Record<string, string | undefined>>;
 
-export const ADMIN_PRODUCTION_RELEASE_APPROVED: boolean = false;
+export const ADMIN_PRODUCTION_RELEASE_APPROVED: boolean = true;
 
 export function resolveAdminProfile(env: EnvironmentVariables) {
   const environment = env.MBY_ADMIN_ENVIRONMENT;
