@@ -1,0 +1,79 @@
+.sessionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 20px;
+  background: #14253e;
+  color: #f5f7fa;
+  font-size: 13px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.sessionMessage {
+  flex: 1;
+  text-align: right;
+  color: #f2d394;
+}
+
+.logout {
+  padding: 8px 14px;
+  border: 1px solid #8999ac;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.logout:hover {
+  background: #304965;
+}
+
+.logout:disabled,
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.recovery {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #eef2f7;
+  color: #14253e;
+}
+
+.recoveryCard {
+  width: min(100%, 480px);
+  box-sizing: border-box;
+  padding: 32px;
+  border: 1px solid #dde3eb;
+  border-radius: 12px;
+  background: white;
+  line-height: 1.6;
+}
+
+.primary {
+  display: block;
+  width: 100%;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #14253e;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #304965;
+}
+
+.recoveryCard a {
+  color: #304965;
+}

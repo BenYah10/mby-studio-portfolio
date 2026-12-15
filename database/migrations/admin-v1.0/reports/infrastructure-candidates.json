@@ -1,0 +1,191 @@
+{
+  "services": [
+    {
+      "name": "Cloudflare Turnstile",
+      "category": "security",
+      "provider": "Cloudflare",
+      "started_on": null,
+      "environment": "shared",
+      "technical_status": "not_verified",
+      "subscription_status": "active",
+      "initialization_approval": "CANDIDATE_NOT_AUTO_APPROVED"
+    },
+    {
+      "name": "mbyconsulting.ca",
+      "category": "domain",
+      "provider": null,
+      "started_on": "2026-11-26",
+      "environment": "production",
+      "technical_status": "not_verified",
+      "subscription_status": "active",
+      "initialization_approval": "CANDIDATE_NOT_AUTO_APPROVED"
+    },
+    {
+      "name": "Microsoft 365",
+      "category": "software",
+      "provider": "Microsoft",
+      "started_on": null,
+      "environment": "shared",
+      "technical_status": "not_verified",
+      "subscription_status": "planned",
+      "initialization_approval": "CANDIDATE_NOT_AUTO_APPROVED"
+    },
+    {
+      "name": "Resend",
+      "category": "software",
+      "provider": "Resend",
+      "started_on": null,
+      "environment": "shared",
+      "technical_status": "not_verified",
+      "subscription_status": "active",
+      "initialization_approval": "CANDIDATE_NOT_AUTO_APPROVED"
+    },
+    {
+      "name": "Supabase Production",
+      "category": "database",
+      "provider": "Supabase",
+      "started_on": null,
+      "environment": "production",
+      "technical_status": "not_verified",
+      "subscription_status": "active",
+      "initialization_approval": "CANDIDATE_NOT_AUTO_APPROVED"
+    },
+    {
+      "name": "Supabase Test",
+      "category": "database",
+      "provider": "Supabase",
+      "started_on": null,
+      "environment": "test",
+      "technical_status": "not_verified",
+      "subscription_status": "active",
+      "initialization_approval": "CANDIDATE_NOT_AUTO_APPROVED"
+    },
+    {
+      "name": "Upstash Redis",
+      "category": "database",
+      "provider": "Upstash",
+      "started_on": null,
+      "environment": "shared",
+      "technical_status": "not_verified",
+      "subscription_status": "active",
+      "initialization_approval": "CANDIDATE_NOT_AUTO_APPROVED"
+    },
+    {
+      "name": "Vercel",
+      "category": "hosting",
+      "provider": "Vercel",
+      "started_on": null,
+      "environment": "shared",
+      "technical_status": "not_verified",
+      "subscription_status": "active",
+      "initialization_approval": "CANDIDATE_NOT_AUTO_APPROVED"
+    }
+  ],
+  "tariffs": [
+    {
+      "amount": null,
+      "currency": "CAD",
+      "renewal_on": null,
+      "cost_nature": "unconfirmed",
+      "source_type": "initial_reference",
+      "service_name": "Cloudflare Turnstile",
+      "effective_from": "2026-12-07T14:33:25.729387+00:00",
+      "unknown_amount": true,
+      "effective_until": null,
+      "billing_frequency": "monthly"
+    },
+    {
+      "amount": 19,
+      "currency": "CAD",
+      "renewal_on": null,
+      "cost_nature": "fixed",
+      "source_type": "initial_reference",
+      "service_name": "mbyconsulting.ca",
+      "effective_from": "2026-12-07T14:33:25.729394+00:00",
+      "unknown_amount": false,
+      "effective_until": null,
+      "billing_frequency": "annual"
+    },
+    {
+      "amount": null,
+      "currency": "CAD",
+      "renewal_on": null,
+      "cost_nature": "variable",
+      "source_type": "initial_reference",
+      "service_name": "Resend",
+      "effective_from": "2026-12-07T14:33:25.72938+00:00",
+      "unknown_amount": true,
+      "effective_until": null,
+      "billing_frequency": "monthly"
+    },
+    {
+      "amount": 42.35,
+      "currency": "CAD",
+      "renewal_on": null,
+      "cost_nature": "fixed",
+      "source_type": "initial_reference",
+      "service_name": "Supabase Production",
+      "effective_from": "2026-12-07T14:33:25.729006+00:00",
+      "unknown_amount": false,
+      "effective_until": null,
+      "billing_frequency": "monthly"
+    },
+    {
+      "amount": 0,
+      "currency": "CAD",
+      "renewal_on": null,
+      "cost_nature": "fixed",
+      "source_type": "initial_reference",
+      "service_name": "Supabase Test",
+      "effective_from": "2026-12-07T14:33:25.729347+00:00",
+      "unknown_amount": false,
+      "effective_until": null,
+      "billing_frequency": "monthly"
+    },
+    {
+      "amount": null,
+      "currency": "CAD",
+      "renewal_on": null,
+      "cost_nature": "variable",
+      "source_type": "initial_reference",
+      "service_name": "Upstash Redis",
+      "effective_from": "2026-12-07T14:33:25.729372+00:00",
+      "unknown_amount": true,
+      "effective_until": null,
+      "billing_frequency": "monthly"
+    },
+    {
+      "amount": 33.9,
+      "currency": "CAD",
+      "renewal_on": null,
+      "cost_nature": "fixed",
+      "source_type": "initial_reference",
+      "service_name": "Vercel",
+      "effective_from": "2026-12-07T14:33:25.729364+00:00",
+      "unknown_amount": false,
+      "effective_until": null,
+      "billing_frequency": "monthly"
+    }
+  ],
+  "observed_kpi": {
+    "expected_values": {
+      "monthly_cad": 76.25,
+      "annual_forecast_cad": 934,
+      "active_service_count": 7,
+      "planned_service_count": 1,
+      "normalized_monthly_cad": 77.83,
+      "annual_subscription_cad": 19,
+      "legitimate_service_count": 8,
+      "unknown_active_cost_count": 3
+    },
+    "monthly_total_cad": 76.25,
+    "reference_instant": "2026-12-13T02:41:21.62847+00:00",
+    "annual_forecast_cad": 934,
+    "unknown_active_cost_count": 3,
+    "annual_subscription_total_cad": 19,
+    "unexpected_currency_or_frequency": [],
+    "normalized_monthly_equivalent_cad": 77.83,
+    "active_services_without_current_tariff": []
+  },
+  "approval": "REQUIRED"
+}

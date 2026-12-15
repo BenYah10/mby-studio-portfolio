@@ -1,0 +1,261 @@
+/* MBY Consulting — Administrative login interface */
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(280px, 38%) 1fr;
+  background: #edf2f7;
+  color: #142d45;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.brandPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 48px;
+  background: #142d45;
+  color: #fff;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.brandSubtitle,
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.brandSubtitle {
+  margin-top: 8px;
+  color: #bfcfe0;
+}
+
+.brandContent svg {
+  margin-bottom: 28px;
+  color: #bed2e6;
+}
+
+.brandContent h2 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.brandContent p {
+  margin: 8px 0;
+  color: #c4d3e3;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.brandFooter {
+  font-size: 12px;
+  color: #bfcfe0;
+}
+
+.workspace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  padding: 36px;
+  background: #fff;
+  border: 1px solid #d5dfe8;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgb(20 45 69 / 6%);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  color: #64778a;
+}
+
+.languages {
+  display: flex;
+  gap: 4px;
+}
+
+.language,
+.activeLanguage {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.activeLanguage {
+  background: #eaf0f6;
+  color: #142d45;
+  border-color: #d5dfe8;
+  font-weight: 600;
+}
+
+.title {
+  margin: 28px 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.description {
+  color: #64778a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.fields label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fields input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd6e1;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #142d45;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.fields input:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 7px;
+  background: #536d92;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.submit:disabled {
+  cursor: not-allowed;
+}
+
+.notice {
+  margin: 16px 0 24px;
+  color: #64778a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #38588d;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.preview {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e3eaf1;
+  color: #64778a;
+  font-size: 11px;
+}
+
+.language:focus-visible,
+.activeLanguage:focus-visible,
+.back:focus-visible {
+  outline: 2px solid #38588d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 850px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .brandContent,
+  .brandFooter {
+    display: none;
+  }
+
+  .workspace {
+    padding: 24px 16px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}
+
+/* Administrative Turnstile integration */
+
+.captcha {
+  width: 100%;
+  min-width: 0;
+  margin: 2px 0 12px;
+}
+
+.captcha p {
+  margin: 8px 0;
+  color: #64778a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.captcha button {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: #38588d;
+  text-decoration: underline;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.captcha button:focus-visible {
+  outline: 2px solid #38588d;
+  outline-offset: 3px;
+}

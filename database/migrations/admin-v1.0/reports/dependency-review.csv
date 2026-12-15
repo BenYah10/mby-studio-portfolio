@@ -1,0 +1,11 @@
+﻿dependency,evidence,decision,remaining_validation
+auth.users(id),FK admin_users_id_fkey; postgres existing REFERENCES table ACL in P01,Preserve Supabase Auth; no new blanket grant,Verify FK creation and owner/membership in isolated PG17
+auth.sessions / auth.mfa_factors / auth.mfa_challenges,Seven postgres-owned source functions reference Auth relations; P01 postgres existing ACL,Preserve source owners; no new Auth grants,"Review column contract, session binding and SECURITY DEFINER behavior"
+mby_private.recommendation_submissions(id),"FK retention_decisions_submission_fk ON DELETE CASCADE; source SELECT(id),REFERENCES(id)",Copy only explicit admin column grant,Verify cascade and retention audit
+cron.job / cron.job_run_details,P01 postgres SELECT and RLS; R02 monitor owned by postgres,No new cron grants/jobs,"Verify visible jobs, nullable jobId and cleanup commands separately"
+mby_private business functions,R02 moderation wrapper calls five existing Production functions,Preserve bodies/signatures/ACL,Review behavior and notification trigger on mutations before enabling admin
+mby_privacy schema and roles,Not in either schema-only archive; TEST privacy job is outside source scope,Defer roles and job; no unsupported privacy implementation,Confirm actual Next.js dependency in LOT03 before GO
+mby_admin functions,74 source identities; 42 app EXECUTE grants; default body checking disabled in original dump,"Preserve source ACL, atomic installation only",Resolve function ordering and run independent PostgreSQL 17 recipe
+postgres role membership,TEST postgres operational owner membership; grantor supabase_admin admin membership,Candidate explicit membership for newly created owner only,Validate managed Supabase CREATEROLE behavior; no production execution
+new role login,TEST admin_login LOGIN limit 5,NOLOGIN until separate credential provisioning,Explicit approval; password not included
+public notifications,P01 enabled=true; Production trigger enqueues on status transition,Preserve public behavior; no changes to notification_control,Admin operations may enqueue; validate and decide activation policy before deployment

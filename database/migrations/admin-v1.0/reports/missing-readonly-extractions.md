@@ -1,0 +1,11 @@
+# Blocages résiduels (pas de nouvelle extraction générale)
+- PostgreSQL 17 et comportement Supabase des memberships/owners/ACL : recette isolée nécessaire. Le conteneur de cette revue ne possède pas de serveur PostgreSQL. Pas de preuve de syntaxe ni de runtime.
+- Fonctions en références avant création : tester toutes les fonctions et chemins appelants; le réglage check_function_bodies=false ne valide pas les corps. Le passage à true ne les recompile pas rétroactivement.
+- Rôles Privacy, schéma mby_privacy et éventuelles dépendances code : examiner le repository avant décision; absents des archives structurelles sélectionnées, non assimilables à inexistants dans TEST.
+- Auth et MFA : procédure exacte de provisioning à établir à partir des fonctions et code; ne pas importer un compte de TEST.
+- Cron : les deux jobs Production sont conservés; commandes des nouveaux jobs, timezone et monitoring nullable non validés; aucun nouveau job activé.
+- Notifications : enabled=true observé en Production; worker Vercel non vérifié. Les opérations administratives peuvent déclencher la file existante; décision spécifique avant activation. Pas de changement de configuration ici.
+- Validation des règles de conservation, notamment audit du cascade FK et échéance de rejet/retrait Production 30 jours (trigger set_status_retention) vs politique collection 90 jours. Ne pas fusionner ces concepts.
+- Contrôles de droits effectifs, tests négatifs RBAC HTTP/UI, HTTP503 intermittent, connexions quatre workers après rotation, sauvegarde complète et procédure de récupération, parité Next.js et recette des API publiques avant GO.
+- Vérifier la baseline fraîche complète (objets, ACL, contraintes, jobs, empreintes) avant toute vraie migration. Les historiques de 11/6 ne sont pas des constantes de préflight.
+- Le retrait du privilège CREATE du propriétaire du schéma est un contrôle de privilège effectif, pas une suppression de ses droits inhérents de propriétaire (capacité de réattribuer des droits). Les fonctions SECURITY DEFINER et leurs chemins d'appel doivent rester strictement bornés.

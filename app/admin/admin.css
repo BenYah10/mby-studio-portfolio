@@ -1,0 +1,736 @@
+/* Independent administrative theme — intentionally excludes public globals.css. */
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#132c43;background:#eaf0f6}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #4676b4;outline-offset:3px}.adm-shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}.adm-sidebar{background:#132c43;color:#fff;padding:28px 14px;min-height:100vh}.adm-brand{font-size:21px;font-weight:700;padding:8px 10px 26px}.adm-brand small{display:block;font-size:11px;letter-spacing:1.5px;margin-top:8px;color:#bed0e2;text-transform:uppercase}.adm-sidebar nav{display:grid;gap:6px}.adm-sidebar button{border:0;background:transparent;color:inherit;text-align:left;display:flex;align-items:center;gap:12px;padding:13px 10px;border-radius:8px;font-size:14px}.adm-sidebar button[aria-current=page],.adm-sidebar button:hover{background:#36558c}.adm-local{font-size:12px;color:#bed0e2;padding:18px 10px;border-top:1px solid #496177}.adm-main{min-width:0}.adm-main header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;padding:20px 28px;border-bottom:1px solid #d3dce6}.adm-tag{background:#fbe8e8;color:#8c3030;padding:7px 11px;border-radius:20px;font-size:12px}.adm-main main{max-width:1350px;margin:auto;padding:28px}.adm-banner{background:#fff3d8;padding:10px;border:1px solid #ead7a8;border-radius:7px;font-size:12px;font-weight:bold}.adm-main h1{font-size:28px;margin-bottom:6px}.adm-main p{color:#52677a;line-height:1.6}.adm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.adm-card{background:white;border:1px solid #d5dfe8;border-radius:12px;padding:22px;margin-bottom:14px}.adm-grid .adm-card{margin:0}.adm-card h2{font-size:16px;margin:0 0 18px}.adm-number{font-size:30px;font-weight:700}.adm-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e7edf3;padding:14px 0;font-size:14px}.adm-link{display:block;border:1px solid #c5d1df;background:#fff;color:#15334c;border-radius:6px;padding:10px;margin-top:8px;text-align:left}.adm-card label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}.adm-card select{width:100%;border:1px solid #bdcad8;background:#fff;color:#15334c;padding:10px;border-radius:6px}.adm-menu{display:none}@media(max-width:760px){.adm-shell{display:block}.adm-sidebar{display:none;min-height:auto}.adm-sidebar.adm-open{display:block}.adm-menu{display:block;background:white;border:1px solid #c5d1df;border-radius:6px;padding:5px}.adm-main header{padding:12px;flex-wrap:wrap}.adm-main main{padding:16px}.adm-grid{grid-template-columns:1fr}}
+
+/* D02.06 - Public portfolio shortcut */
+.adm-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.adm-portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 13px;
+  border: 1px solid #a9bdd2;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #15334c;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.adm-portfolio-link:hover {
+  background: #eaf0f6;
+  border-color: #36558c;
+}
+
+.adm-portfolio-link:focus-visible {
+  outline: 3px solid #4676b4;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .adm-header-actions {
+    width: 100%;
+  }
+}
+
+/* ADM-11 - Administrative recommendation workspace */
+
+.adm-session-tag {
+  background: #e5efe9;
+  color: #24583b;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.adm-header-logout {
+  border: 1px solid #a9bdd2;
+  background: #132c43;
+  color: #fff;
+  border-radius: 6px;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+
+.adm-header-logout:hover {
+  background: #36558c;
+}
+
+.adm-session-notice {
+  font-size: 13px;
+}
+
+.adm-rec-indicators {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.adm-rec-indicators .adm-card {
+  margin: 0;
+}
+
+.adm-rec-indicators h2 {
+  color: #52677a;
+  font-size: 14px;
+}
+
+.adm-rec-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.adm-rec-heading h2 {
+  margin: 0;
+}
+
+.adm-rec-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr)
+    minmax(130px, 1fr)
+    minmax(110px, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.adm-rec-filters input,
+.adm-rec-filters select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #bdcad8;
+  background: white;
+  color: #15334c;
+  border-radius: 6px;
+  padding: 10px;
+  font: inherit;
+}
+
+.adm-rec-filters input:focus-visible {
+  outline: 3px solid #4676b4;
+  outline-offset: 2px;
+}
+
+.adm-rec-filter-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.adm-rec-filters .adm-rec-filter-actions {
+  grid-column: 1 / -1;
+}
+
+.adm-rec-button {
+  border: 1px solid #bdcad8;
+  background: white;
+  color: #15334c;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+.adm-rec-button:hover {
+  background: #eaf0f6;
+}
+
+.adm-rec-primary {
+  background: #132c43;
+  border-color: #132c43;
+  color: white;
+}
+
+.adm-rec-primary:hover {
+  background: #36558c;
+}
+
+.adm-rec-button:disabled,
+.adm-header-logout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.adm-rec-table-scroll {
+  overflow-x: auto;
+}
+
+.adm-rec-table {
+  width: 100%;
+  min-width: 740px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.adm-rec-table th {
+  background: #eef2f7;
+  color: #52677a;
+  padding: 12px;
+}
+
+.adm-rec-table td {
+  padding: 15px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid #e7edf3;
+  overflow-wrap: anywhere;
+}
+
+.adm-rec-table small {
+  display: block;
+  margin-top: 5px;
+  color: #52677a;
+  line-height: 1.5;
+}
+
+.adm-rec-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eef2f7;
+  color: #52677a;
+}
+
+.adm-rec-pending {
+  background: #fff0d2;
+  color: #855b10;
+}
+
+.adm-rec-under_review {
+  background: #e4edf8;
+  color: #294e7e;
+}
+
+.adm-rec-approved,
+.adm-rec-published {
+  background: #e3f0e8;
+  color: #24583b;
+}
+
+.adm-rec-rejected {
+  background: #fbe8e8;
+  color: #8c3030;
+}
+
+.adm-rec-withdrawn {
+  background: #e6e9ed;
+  color: #59636e;
+}
+
+.adm-rec-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-size: 13px;
+}
+
+.adm-main .adm-rec-error {
+  color: #8c3030;
+}
+
+.adm-rec-notice {
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 1000px) {
+  .adm-rec-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .adm-rec-indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adm-rec-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .adm-rec-indicators {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ADM-11-B01 - Recommendation detail workspace */
+
+.adm-detail-workspace {
+  display: grid;
+  gap: 16px;
+}
+
+.adm-detail-workspace .adm-card {
+  margin: 0;
+}
+
+.adm-detail-toolbar,
+.adm-detail-heading,
+.adm-detail-consent-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.adm-detail-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.adm-detail-heading p {
+  margin: 6px 0;
+}
+
+.adm-detail-private {
+  padding: 10px 12px;
+  border-left: 3px solid #bc944d;
+  background: #fff4df;
+  color: #73551e;
+  font-size: 13px;
+}
+
+.adm-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.adm-detail-field {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.adm-detail-field dt,
+.adm-detail-field > strong {
+  color: #52677a;
+  font-weight: 600;
+}
+
+.adm-detail-field dd {
+  margin: 0;
+  color: #132c43;
+  overflow-wrap: anywhere;
+}
+
+.adm-detail-field a {
+  color: #36558c;
+  width: fit-content;
+}
+
+.adm-detail-quote {
+  margin: 12px 0;
+  padding: 18px;
+  border-left: 3px solid #52769a;
+  border-radius: 4px;
+  background: #f0f4f8;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.adm-detail-meta {
+  font-size: 12px;
+  color: #607489;
+}
+
+.adm-detail-consent,
+.adm-detail-history,
+.adm-detail-publication {
+  padding: 15px 0;
+  border-top: 1px solid #e1e8ef;
+}
+
+.adm-detail-consent-heading {
+  font-size: 13px;
+}
+
+.adm-detail-value {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.adm-detail-evidence {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.adm-detail-evidence summary {
+  cursor: pointer;
+  color: #36558c;
+}
+
+.adm-rec-table {
+  min-width: 850px;
+}
+
+@media (max-width: 760px) {
+  .adm-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ADM-11-B02 - Administrative moderation controls */
+
+.adm-moderation {
+  display: grid;
+  gap: 14px;
+}
+
+.adm-moderation h2 {
+  margin-bottom: 0;
+}
+
+.adm-moderation > p {
+  margin: 0;
+}
+
+.adm-moderation fieldset {
+  border: 1px solid #d5dfe8;
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.adm-moderation legend {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 7px;
+}
+
+.adm-moderation .adm-moderation-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.adm-moderation-check input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #36558c;
+}
+
+.adm-moderation fieldset button {
+  margin-top: 14px;
+}
+
+.adm-moderation-danger {
+  color: #8c3030;
+  border-color: #d5a8a8;
+  background: #fff;
+}
+
+.adm-moderation-danger:hover {
+  background: #fbe8e8;
+}
+
+.adm-moderation-withdraw {
+  border-top: 1px solid #e1e8ef;
+  padding-top: 16px;
+}
+
+.adm-publication-preview {
+  border: 1px solid #b8cbdc;
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+
+.adm-publication-preview h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.adm-publication-preview a {
+  color: #36558c;
+}
+
+.adm-moderation > button,
+.adm-moderation-withdraw > button {
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* ADM-11-B03-01 - Administrative confirmation dialog */
+
+.adm-confirmation-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(560px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d6e0e9;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #162b40;
+  box-shadow: 0 24px 80px rgba(15, 35, 55, 0.24);
+  overflow: auto;
+}
+
+.adm-confirmation-dialog::backdrop {
+  background: rgba(15, 30, 48, 0.56);
+}
+
+.adm-confirmation-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-confirmation-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #e1e8ef;
+}
+
+.adm-confirmation-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.adm-confirmation-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fceae8;
+  color: #a63232;
+}
+
+.adm-confirmation-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.adm-confirmation-close:hover {
+  background: #edf2f6;
+}
+
+.adm-confirmation-body {
+  padding: 24px;
+}
+
+.adm-confirmation-description {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.adm-confirmation-consequences {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding-left: 20px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.adm-confirmation-warning {
+  margin: 0;
+  padding: 13px 15px;
+  border-left: 3px solid #b96e38;
+  border-radius: 5px;
+  background: #fff4e5;
+  color: #80451e;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.adm-confirmation-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 24px;
+  border-top: 1px solid #e1e8ef;
+  background: #f8fafc;
+}
+
+.adm-confirmation-cancel,
+.adm-confirmation-danger {
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid #c7d2df;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #162b40;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adm-confirmation-cancel:hover {
+  background: #edf2f6;
+}
+
+.adm-confirmation-danger {
+  border-color: #a63232;
+  background: #a63232;
+  color: #ffffff;
+}
+
+.adm-confirmation-danger:hover {
+  background: #882727;
+  border-color: #882727;
+}
+
+.adm-confirmation-dialog button:focus-visible {
+  outline: 3px solid #36558c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+
+  .adm-confirmation-header,
+  .adm-confirmation-body {
+    padding: 18px;
+  }
+
+  .adm-confirmation-footer {
+    flex-direction: column;
+    padding: 16px 18px;
+  }
+
+  .adm-confirmation-footer button {
+    width: 100%;
+  }
+
+}
+/* ADM-11-B03-03 - Shared moderation confirmation */
+.adm-confirmation-details { margin: 0 0 18px; padding: 14px 16px; border-radius: 6px; background: #f3f6fa; display: grid; gap: 12px; }
+.adm-confirmation-details dt { color: #475569; font-size: 12px; }
+.adm-confirmation-details dd { margin: 3px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.adm-confirmation-dialog[data-tone="primary"] .adm-confirmation-icon { color: #18334e; background: #e6edf5; }
+.adm-confirmation-dialog[data-tone="primary"] .adm-confirmation-danger { background: #18334e; border-color: #18334e; }
+.adm-confirmation-dialog[data-tone="primary"] .adm-confirmation-danger:hover { background: #284b70; border-color: #284b70; }
+.adm-confirmation-dialog[data-tone="primary"] .adm-confirmation-warning { color: #334155; background: #edf2f7; border-left-color: #36558c; }
+
+/* ADM-11-C03 — monitoring details and semantic status colors. */
+.adm-monitor-details { margin: 10px 0; font-size: 12px; max-width: 330px; overflow-wrap: anywhere; }
+.adm-monitor-details dt { color: #52677a; font-weight: 600; margin-top: 8px; }
+.adm-monitor-details dd { margin: 3px 0; }
+.adm-rec-table details summary { cursor: pointer; color: #36558c; }
+.adm-monitor-success,.adm-monitor-sent { background:#e3f0e8; color:#24583b; }
+.adm-monitor-failure,.adm-monitor-failed,.adm-monitor-denied { background:#fbe8e8; color:#8c3030; }
+.adm-monitor-pending { background:#fff0d2; color:#855b10; }
+.adm-monitor-processing { background:#e4edf8; color:#294e7e; }
+
+/* ADM-11-D — Desktop navigation and read-only journal dialogs. */
+@media (min-width: 761px) {
+  .adm-sidebar { position: sticky; top: 0; align-self: start; height: 100dvh; min-height: 0; overflow-y: auto; }
+}
+.adm-monitor-dialog { width: min(660px, calc(100vw - 32px)); }
+.adm-monitor-dialog .adm-monitor-details { max-width: none; margin: 0; font-size: 14px; }
+.adm-monitor-dialog .adm-monitor-details dt { margin-top: 12px; }
+.adm-monitor-dialog .adm-monitor-details dd { margin: 4px 0 12px; }
+.adm-monitor-dialog .adm-confirmation-header { display: flex; background: white; }
+.adm-monitor-dialog .adm-confirmation-header h2 { font-size: 19px; }
+.adm-monitor-expired { display: block; margin-top: 8px; font-size: 12px; color: #52677a; }
+.adm-consent-kind { font-size: 12px; color: #52677a; font-weight: 500; }
+.adm-consent-missing { padding: 12px; background: #fff4df; border-radius: 6px; font-size: 13px; }
+.adm-moderation .adm-rec-filter-actions { margin-top: 4px; }
+
+/* ADM-12-C01 — Retention workspace, reusing administrative styles. */
+.adm-retention .adm-rec-heading p { margin: 0; }
+.adm-retention .adm-rec-table { margin-top: 16px; }
+.adm-retention .adm-line { flex-wrap: wrap; }
+.adm-retention code { overflow-wrap: anywhere; }
+.adm-retention .adm-monitor-dialog .adm-monitor-details dd { overflow-wrap: anywhere; }
+
+/* ADM-12-D02-B — Retention decision controls. */
+.adm-ret-management { border-top: 1px solid #d5dfe8; margin-top: 20px; padding-top: 14px; overflow-wrap: anywhere; }
+.adm-ret-management fieldset { border: 1px solid #d5dfe8; border-radius: 8px; margin: 16px 0; padding: 12px; min-width: 0; }
+.adm-ret-management label { display: block; margin: 12px 0 6px; font-size: 14px; }
+.adm-ret-management select,.adm-ret-management textarea,.adm-ret-management input[type=date] { width: 100%; font: inherit; padding: 9px; border: 1px solid #bdcad8; border-radius: 6px; background: white; color: #132c43; }
+.adm-ret-management .adm-moderation-check { display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.adm-ret-management .adm-moderation-check input { flex-shrink: 0; }
+.adm-ret-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.adm-main .adm-ret-success { color: #24583b; }
+
+/* ADM-12-D04 — Compact, scroll-safe retention detail and hold review metrics. */
+.adm-ret-detail-dialog { width:min(820px,calc(100vw - 32px)); }
+.adm-ret-detail-dialog > .adm-confirmation-content { max-height:calc(100dvh - 36px); }
+.adm-ret-detail-dialog > .adm-confirmation-content > .adm-confirmation-header,.adm-ret-detail-dialog > .adm-confirmation-content > .adm-confirmation-footer { flex-shrink:0; }
+.adm-ret-detail-dialog > .adm-confirmation-content > .adm-confirmation-body { min-height:0; overflow-y:auto; }
+.adm-ret-detail-dialog .adm-ret-management { border-top:0; margin-top:0; padding-top:0; }
+.adm-ret-detail-dialog .adm-ret-management > h3:first-child { margin-top:0; }
+.adm-ret-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 20px; }
+.adm-ret-fields > div:first-child { grid-column:1/-1; }
+.adm-hold-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:12px; }
+.adm-hold-metrics > div { border:1px solid #d5dfe8; border-radius:8px; padding:12px; display:grid; gap:8px; }
+.adm-hold-metrics small { color:#52677a; }
+.adm-hold-metrics strong { font-size:24px; }
+@media(max-width:540px){.adm-ret-fields{grid-template-columns:1fr;}}
+
+/* ADM-12-D05: retention search and identity. */
+.adm-ret-search { margin-bottom: 16px; }
+.adm-ret-search-controls { display:flex;flex-wrap:wrap;gap:8px;margin-top:6px; }
+.adm-ret-search-controls input { flex:1 1 240px;min-width:0;padding:9px;border:1px solid #bdcad8;border-radius:6px;font:inherit;color:#132c43;background:#fff; }
+.adm-ret-search-controls input:focus-visible { outline:2px solid #36558c;outline-offset:2px; }
+.adm-ret-author { display:block;overflow-wrap:anywhere;margin-bottom:4px; }
+.adm-ret-identity { display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #d5dfe8;overflow-wrap:anywhere; }
+.adm-ret-identity strong { flex:1 1 200px; }
+
+
+/* ADM-14-C01-B — Infrastructure and budget */
+.adm-inf-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin-bottom:18px}
+.adm-inf-fields label,.adm-infrastructure .adm-rec-filters label{min-width:0;margin:0;display:grid;gap:7px;align-content:start}
+.adm-inf-fields input,.adm-inf-fields select{width:100%;min-width:0;padding:10px;border:1px solid #bdcad8;border-radius:6px;background:white;color:#132c43;font:inherit}
+.adm-infrastructure input:focus-visible,.adm-infrastructure select:focus-visible{outline:2px solid #36558c;outline-offset:2px}
+.adm-infrastructure .adm-number{font-size:clamp(20px,2.2vw,28px);overflow-wrap:anywhere}
+.adm-infrastructure .adm-rec-filter-actions{margin:12px 0}
+.adm-infrastructure .adm-line{overflow-wrap:anywhere;flex-wrap:wrap}
+.adm-inf-form,.adm-detail-panel{scroll-margin-top:16px}
+.adm-rec-table tbody tr{scroll-margin-top:16px}
+@media(max-width:600px){.adm-inf-fields{grid-template-columns:1fr}}

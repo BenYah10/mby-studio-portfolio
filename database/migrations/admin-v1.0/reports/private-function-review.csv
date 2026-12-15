@@ -1,0 +1,20 @@
+﻿identity,decision,note
+"approve_recommendation(uuid, text, boolean, boolean, boolean)",PRESERVE_PROD,No replacement
+claim_recommendation_notifications(integer),PRESERVE_PROD,No replacement
+"complete_recommendation_notification(uuid, uuid, text)",PRESERVE_PROD,No replacement
+create_recommendation_pending(jsonb),PRESERVE_PROD,No replacement
+enqueue_recommendation_notification(),PRESERVE_PROD,No replacement
+"fail_recommendation_notification(uuid, uuid, text)",PRESERVE_PROD,No replacement
+list_published_recommendations(),PRESERVE_PROD,No replacement
+prevent_evidence_update(),PRESERVE_PROD,No replacement
+"publish_recommendation(uuid, text)",PRESERVE_PROD,No replacement
+purge_expired_recommendations(),PRESERVE_PROD,No replacement
+"purge_recommendation(uuid, boolean)",PRESERVE_PROD,No replacement
+read_retention_job_metrics(),CREATE_CANDIDATE,New read-only monitoring; cron identity review
+recover_recommendation_notifications(),PRESERVE_PROD,No replacement
+"reject_recommendation(uuid, text, text)",PRESERVE_PROD,No replacement
+set_status_retention(),PRESERVE_PROD,No replacement
+"start_recommendation_review(uuid, text)",PRESERVE_PROD,No replacement
+unpublish_terminal(),PRESERVE_PROD,No replacement
+"validate_recommendation_notification(uuid, uuid)",PRESERVE_PROD,Production return author_email preserved
+"withdraw_recommendation(uuid, text)",PRESERVE_PROD,No replacement

@@ -1,0 +1,43 @@
+﻿signature,role,privilege,status
+"mby_admin.api_abort_admin_refresh(p_handle_hash text, p_refresh_id uuid, p_expected_version bigint)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_apply_admin_retention_decision(p_admin_user_id uuid, p_auth_session_id uuid, p_submission_id uuid, p_expected_updated_at timestamp with time zone, p_action text, p_reason_code text, p_justification text, p_hold_review_due_at timestamp with time zone, p_purge_risk_confirmed boolean, p_review_checks jsonb)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_authorize_admin_session(p_admin_user_id uuid, p_auth_session_id uuid, p_permission text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_begin_mfa_session(p_admin_user_id uuid, p_auth_session_id uuid, p_authorization_hash text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_bind_mfa_challenge(p_admin_user_id uuid, p_auth_session_id uuid, p_operation_id uuid, p_challenge_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_cancel_mfa_session(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_complete_admin_refresh(p_handle_hash text, p_refresh_id uuid, p_expected_version bigint, p_ciphertext text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_complete_mfa_verification(p_admin_user_id uuid, p_auth_session_id uuid, p_operation_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_create_admin_session(p_admin_user_id uuid, p_auth_session_id uuid, p_operation_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_fail_mfa_verification(p_admin_user_id uuid, p_auth_session_id uuid, p_operation_id uuid, p_uncertain boolean)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+mby_admin.api_get_admin_credentials(p_handle_hash text),mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_history(p_admin_user_id uuid, p_auth_session_id uuid, p_module text, p_outcome text, p_event_code text, p_from timestamp with time zone, p_to timestamp with time zone, p_limit integer, p_offset integer)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_hold_summary(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_infrastructure(p_admin_id uuid, p_auth_session_id uuid, p_search text, p_category text, p_status text, p_limit integer, p_offset integer)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_infrastructure_detail(p_admin_id uuid, p_auth_session_id uuid, p_service_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_notifications(p_admin_user_id uuid, p_auth_session_id uuid, p_status text, p_event_type text, p_language text, p_from timestamp with time zone, p_to timestamp with time zone, p_limit integer, p_offset integer)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_retention(p_admin_user_id uuid, p_auth_session_id uuid, p_filter text, p_limit integer, p_offset integer)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_retention_detail(p_admin_user_id uuid, p_auth_session_id uuid, p_submission_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_retention_jobs(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_admin_session(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_expected_mfa_factor(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_mfa_session(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_get_recommendation_detail(p_admin_user_id uuid, p_auth_session_id uuid, p_submission_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_list_recommendations(p_admin_user_id uuid, p_auth_session_id uuid, p_search text, p_status text, p_language text, p_limit integer, p_offset integer)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_moderate_recommendation(p_admin_user_id uuid, p_auth_session_id uuid, p_submission_id uuid, p_action text, p_expected_status text, p_expected_updated_at timestamp with time zone, p_confirmed boolean, p_checks jsonb, p_reason text, p_preview_fingerprint text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_preview_recommendation(p_admin_user_id uuid, p_auth_session_id uuid, p_submission_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_recommendation_summary(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_record_admin_infrastructure_expense(p_admin_id uuid, p_auth_session_id uuid, p_service_id uuid, p_expected_updated_at timestamp with time zone, p_expense_id uuid, p_amount numeric, p_paid_on date, p_period_start date, p_period_end date, p_invoice_reference text, p_notes text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_register_mfa_factor(p_admin_user_id uuid, p_auth_session_id uuid, p_factor_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_reserve_admin_refresh(p_handle_hash text, p_expected_version bigint)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_reserve_mfa_enrollment(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_reserve_mfa_verification(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_revoke_admin_session(p_admin_user_id uuid, p_auth_session_id uuid, p_reason text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+mby_admin.api_revoke_admin_session_by_handle(p_handle_hash text),mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_save_admin_infrastructure_charge(p_admin_id uuid, p_auth_session_id uuid, p_service_id uuid, p_expected_updated_at timestamp with time zone, p_name text, p_category text, p_provider text, p_environment text, p_amount numeric, p_frequency text, p_nature text, p_started_on date, p_renewal_on date, p_notes text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_search_admin_retention(p_admin_user_id uuid, p_auth_session_id uuid, p_filter text, p_limit integer, p_offset integer, p_search text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_set_admin_infrastructure_status(p_admin_id uuid, p_auth_session_id uuid, p_service_id uuid, p_expected_updated_at timestamp with time zone, p_status text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_store_admin_credentials(p_admin_user_id uuid, p_auth_session_id uuid, p_handle_hash text, p_ciphertext text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_touch_admin_session(p_admin_user_id uuid, p_auth_session_id uuid)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.api_update_admin_infrastructure_pricing(p_admin_id uuid, p_auth_session_id uuid, p_service_id uuid, p_expected_updated_at timestamp with time zone, p_amount numeric, p_frequency text, p_nature text, p_renewal_on date, p_reason text, p_comment text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+"mby_admin.check_login_attempt(p_identity_hash text, p_network_hash text)",mby_admin_app,EXECUTE,Source grant retained; runtime pending
+mby_admin.get_identity_eligibility(p_user_id uuid),mby_admin_app,EXECUTE,Source grant retained; runtime pending
