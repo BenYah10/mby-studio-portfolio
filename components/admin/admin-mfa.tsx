@@ -117,6 +117,7 @@ const copy = {
     secretWarning:
       "Ne partagez ni le QR Code ni la clé de configuration.",
     test: "Authentification multifacteur — Test",
+    production: "Authentification multifacteur — Production",
   },
   en: {
     administration: "Private administration",
@@ -162,6 +163,7 @@ const copy = {
     secretWarning:
       "Do not share your QR code or setup key.",
     test: "Multi-factor authentication — Test",
+    production: "Multi-factor authentication — Production",
   },
 } as const;
 
@@ -217,8 +219,10 @@ async function callMfa(
 
 export default function AdminMfa({
   initialLanguage,
+  environment,
 }: {
   initialLanguage: Language;
+  environment: "test" | "production";
 }) {
 
   const [language, setLanguage] =
@@ -1004,7 +1008,7 @@ export default function AdminMfa({
           )}
 
           <div className={styles.preview}>
-            {t.test}
+            {environment === "production" ? t.production : t.test}
           </div>
 
         </div>

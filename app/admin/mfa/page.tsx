@@ -2,7 +2,7 @@
  * MBY Consulting - Administrative MFA page
  *
  * ADM-UI.04 / D03.03-D02-D01
- * Local TEST environment only.
+ * Supports TEST and approved Production environments.
  * No authentication material serialized into page props.
  * No administrative dashboard access.
  */
@@ -17,6 +17,8 @@ import {
 } from "next/navigation";
 
 import AdminMfa from "@/components/admin/admin-mfa";
+
+import { getAdminEnvironment } from "@/lib/admin/admin-environment";
 
 import {
   getAdminAuthConfig,
@@ -102,7 +104,10 @@ export default async function AdminMfaPage({
     params.lang === "en" ? "en" : "fr";
 
   return (
-    <AdminMfa initialLanguage={language} />
+    <AdminMfa
+      initialLanguage={language}
+      environment={getAdminEnvironment().environment}
+    />
   );
 
 }
