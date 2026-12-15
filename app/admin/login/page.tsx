@@ -19,7 +19,7 @@ import {
   isAdminAuthEnabled,
 } from "@/lib/admin/auth-config";
 
-import { isAdminPageRequestAllowed, isAdminDemoEnabled } from "@/lib/admin/admin-environment";
+import { isAdminPageRequestAllowed, isAdminDemoEnabled, getAdminEnvironment } from "@/lib/admin/admin-environment";
 
 export const dynamic = "force-dynamic";
 
@@ -71,6 +71,7 @@ export default async function AdminLoginPage() {
     <AdminLogin
       siteKey={siteKey}
       authEnabled={authenticationMode}
+      environment={authenticationMode ? getAdminEnvironment().environment : "test"}
     />
   );
 }
