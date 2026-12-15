@@ -58,6 +58,7 @@ const copy = {
     back: "Retour au portfolio",
     preview: "Interface de démonstration — Test",
     testMode: "Authentification primaire — Test",
+    productionMode: "Authentification primaire — Production",
 
     status: {
       idle: "Veuillez saisir vos identifiants et compléter la vérification de sécurité.",
@@ -86,6 +87,7 @@ const copy = {
     back: "Return to portfolio",
     preview: "Interface preview — Test",
     testMode: "Primary authentication — Test",
+    productionMode: "Primary authentication — Production",
 
     status: {
       idle: "Enter your credentials and complete the security verification.",
@@ -108,9 +110,11 @@ const copy = {
 export default function AdminLogin({
   siteKey,
   authEnabled,
+  environment,
 }: {
   siteKey: string;
   authEnabled: boolean;
+  environment: "test" | "production";
 }) {
 
   const [language, setLanguage] =
@@ -440,7 +444,7 @@ export default function AdminLogin({
 
           <div className={styles.preview}>
             {authEnabled
-              ? t.testMode
+              ? (environment === "production" ? t.productionMode : t.testMode)
               : t.preview}
           </div>
         </div>
