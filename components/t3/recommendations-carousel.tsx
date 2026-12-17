@@ -76,6 +76,23 @@ function getExcerpt(quote: string): string {
 // 3. LinkedIn icon
 // ============================================================
 
+// DEF-024-HF01: Temporary public link correction.
+// Author confirmation must be retained separately.
+// Remove after ADM-16 consent rectification is implemented.
+function getPublicLinkedInHref(item: {
+  publication_id: string;
+  linkedin_url: string;
+}): string {
+  if (
+    item.publication_id === "cf09f3b2-9080-4975-b2b4-3e873a2f9481" &&
+    item.linkedin_url === "https://www.linkedin.com/in/albert-issac-fall-43ba7a13"
+  ) {
+    return "https://www.linkedin.com/in/albert-issac-fall-43ba7a13b";
+  }
+
+  return item.linkedin_url;
+}
+
 function LinkedInIcon() {
   return (
     <svg
@@ -355,7 +372,7 @@ export function RecommendationsCarousel({
 
         <a
           className={styles.linkedin}
-          href={item.linkedin_url}
+          href={getPublicLinkedInHref(item)}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={duplicate ? -1 : 0}
@@ -529,7 +546,7 @@ export function RecommendationsCarousel({
 
             <a
               className={styles.profileLink}
-              href={selected.linkedin_url}
+              href={getPublicLinkedInHref(selected)}
               target="_blank"
               rel="noopener noreferrer"
             >
