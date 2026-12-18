@@ -8,6 +8,8 @@ import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
 import { getCaseStudy } from "@/content/case-studies";
 import CaseStudyLayout from "@/components/case-study/case-study-layout";
+import DataGovernanceCaseStudy from "@/components/case-study/data-governance/case-study";
+import { dgSlug, dgTitle } from "@/content/case-studies/data-governance";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { SiteHeader } from "@/components/t3/site-header";
@@ -40,11 +42,11 @@ export default async function LocalizedCaseStudyPage({ params }: PageProps) {
         <SiteHeader locale={locale} dictionary={dictionary} />
       </div>
       <div id="case-study-content" className="mby-case-content">
-        <CaseStudyLayout project={project} caseStudy={caseStudy} locale={locale} />
+        {slug === dgSlug ? <DataGovernanceCaseStudy locale={locale} /> : <CaseStudyLayout project={project} caseStudy={caseStudy} locale={locale} />}
       </div>
     </div>
   );
 }
 
 import { projectMetadata } from '@/lib/seo';
-export async function generateMetadata({params}:PageProps) {const {locale,slug}=await params;if(!isLocale(locale))notFound();const project=projects.find(p=>p.slug===slug);if(!project||!getCaseStudy(slug,locale))notFound();const title='title' in project && typeof project.title==='string'?project.title:slug.replace(/-/g,' ');return projectMetadata(locale,slug,title);}
+export async function generateMetadata({params}:PageProps) {const {locale,slug}=await params;if(!isLocale(locale))notFound();const project=projects.find(p=>p.slug===slug);if(!project||!getCaseStudy(slug,locale))notFound();const title=slug===dgSlug?dgTitle[locale]:'title' in project && typeof project.title==='string'?project.title:slug.replace(/-/g,' ');return projectMetadata(locale,slug,title);}

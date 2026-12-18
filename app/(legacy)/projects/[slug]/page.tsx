@@ -1,4 +1,6 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { dgSlug } from "@/content/case-studies/data-governance";
+import { getCaseStudyPath } from "@/i18n/routes";
 
 import { projects } from "@/content/projects";
 import { getCaseStudy } from "@/content/case-studies";
@@ -13,6 +15,7 @@ type PageProps = {
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
+  if (slug === dgSlug) redirect(getCaseStudyPath(slug, "en"));
 
   const project = projects.find(
     (project) => project.slug === slug

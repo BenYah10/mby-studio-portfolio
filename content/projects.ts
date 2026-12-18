@@ -229,6 +229,22 @@ export const projects: Project[] = [
 },
 },
 
+  {
+    title: "Data Governance & Data Lifecycle Management",
+    slug: "data-governance-lifecycle-management",
+    category: "Data Governance & Business Analysis",
+    description: "From retention policy to operational monitoring: a real personal project translating business requirements into rules, controls and indicators for professional recommendations.",
+    role: "Business Analysis · Functional Analysis · Data Governance",
+    status: "Live",
+    caseStudyAvailable: true,
+    capabilities: ["Business Analysis", "Data Governance", "Data Lifecycle Management"],
+    featured: true,
+    media: {
+      image: "/images/projects/data-governance-lifecycle-management/data-governance-cover.webp",
+      alt: "Conceptual data lifecycle illustration: collection, retention, review, protection and eligibility.",
+    },
+  },
+
 /**
    * Projet de Business Intelligence.
    *
