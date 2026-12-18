@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { Locale } from "@/i18n/config";
 import { routePaths, getCaseStudyPath } from "@/i18n/routes";
 import { projects } from "@/content/projects";
+import { dgSlug,dgTitle,dgLead } from "@/content/case-studies/data-governance";
 import { t3 } from "@/content/t3";
 import { SiteShell } from "./site-shell";
 import { ContactForm } from "./contact-form";
@@ -11,7 +12,18 @@ import { RecommendationsSection } from "./recommendations-section";
 import { ServiceCards } from "./service-cards";
 export type MarketingPage="home"|"services"|"work"|"about"|"recommendations"|"contact";
 function Buttons({locale}:{locale:Locale}){const c=t3[locale];return <div className="t3-actions"><Link className="t3-button" href={routePaths.work[locale]}>{c.seeWork}</Link><Link className="t3-button t3-button-secondary" href={routePaths.contact[locale]}>{c.talk}</Link></div>;}
-function WorkGrid({locale}:{locale:Locale}){const c=t3[locale];const ordered=[...projects].filter(p=>p.caseStudyAvailable).sort((a,b)=>Number(b.slug==="manufacturing-business-systems-mapping")-Number(a.slug==="manufacturing-business-systems-mapping"));return <div className="t3-cards">{ordered.map(p=><article className="t3-card" key={p.slug}>{p.media?.image&&<Image className="t3-visual" src={(locale==="fr"?p.media.imageFr:p.media.imageEn)||p.media.image} width={600} height={338} alt={p.media.alt}/>}<p className="t3-eyebrow">{p.slug==="manufacturing-business-systems-mapping"?(locale==="fr"?"Étude conceptuelle":"Conceptual study"):p.category}</p><h3>{p.title}</h3>{p.slug==="manufacturing-business-systems-mapping"&&<p>{c.disclaimer}</p>}<Link href={getCaseStudyPath(p.slug,locale)}>{c.caseStudy} →</Link></article>)}</div>}
+function WorkGrid({locale}:{locale:Locale}){
+ const c=t3[locale];
+ const rank=(slug:string)=>slug==="manufacturing-business-systems-mapping"?0:slug===dgSlug?1:2;
+ const ordered=[...projects].filter(p=>p.caseStudyAvailable).sort((a,b)=>rank(a.slug)-rank(b.slug));
+ return <div className="t3-cards">{ordered.map(p=><article className="t3-card" key={p.slug}>
+  {p.media?.image&&<Image className="t3-visual" src={(locale==="fr"?p.media.imageFr:p.media.imageEn)||p.media.image} width={600} height={338} alt={p.slug===dgSlug&&locale==="fr"?"Illustration conceptuelle du cycle de vie des données : collecte, conservation, réexamen, protection et admissibilité.":p.media.alt}/>}
+  <p className="t3-eyebrow">{p.slug===dgSlug?(locale==="fr"?"Projet personnel — module en production":"Personal project — module in production"):p.slug==="manufacturing-business-systems-mapping"?(locale==="fr"?"Étude conceptuelle":"Conceptual study"):p.category}</p>
+  <h3>{p.slug===dgSlug?dgTitle[locale]:p.title}</h3>
+  {p.slug===dgSlug?<p>{dgLead[locale]}</p>:p.slug==="manufacturing-business-systems-mapping"&&<p>{c.disclaimer}</p>}
+  <Link href={getCaseStudyPath(p.slug,locale)}>{c.caseStudy} →</Link>
+ </article>)}</div>
+}
 export async function MarketingPages({locale,page}:{locale:Locale;page:MarketingPage}){
  const c=t3[locale];const meta=page==="home"?null:c.pages[page];
  return <SiteShell locale={locale}><main id="main-content">
