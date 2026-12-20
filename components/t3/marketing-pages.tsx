@@ -10,6 +10,8 @@ import { SiteShell } from "./site-shell";
 import { ContactForm } from "./contact-form";
 import { RecommendationsSection } from "./recommendations-section";
 import { ServiceCards } from "./service-cards";
+import { HeroSignature } from "./hero-signature";
+import heroStyles from "./hero-signature.module.css";
 export type MarketingPage="home"|"services"|"work"|"about"|"recommendations"|"contact";
 function Buttons({locale}:{locale:Locale}){const c=t3[locale];return <div className="t3-actions"><Link className="t3-button" href={routePaths.work[locale]}>{c.seeWork}</Link><Link className="t3-button t3-button-secondary" href={routePaths.contact[locale]}>{c.talk}</Link></div>;}
 function WorkGrid({locale}:{locale:Locale}){
@@ -27,7 +29,11 @@ function WorkGrid({locale}:{locale:Locale}){
 export async function MarketingPages({locale,page}:{locale:Locale;page:MarketingPage}){
  const c=t3[locale];const meta=page==="home"?null:c.pages[page];
  return <SiteShell locale={locale}><main id="main-content">
- {page==="home"?<><section className="t3-hero"><div className="t3-container t3-hero-grid"><div><p className="t3-eyebrow">{c.heroEyebrow}</p><h1>Mohamed<br/>Ben Yahmed</h1><p className="t3-eyebrow">{c.tagline}</p><p className="t3-intro">{c.introduction}</p><p className="t3-small">{c.location}</p><Buttons locale={locale}/></div><div className="t3-portrait-frame"><div className="t3-portrait-photo"><Image src="/images/portrait/mohamed-ben-yahmed.webp" alt={locale === "fr" ? "Portrait professionnel de Mohamed Ben Yahmed" : "Professional portrait of Mohamed Ben Yahmed"} fill sizes="(max-width: 690px) 176px, (max-width: 990px) 232px, 288px" priority className="t3-portrait-image" /></div></div></div></section><section className="t3-section"><div className="t3-container"><p className="t3-eyebrow">{c.pages.services.eyebrow}</p><h2>{c.pages.services.title}</h2><div className="t3-cards">{c.capabilities.map(item=><article className="t3-card" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section><section className="t3-section t3-section-soft"><div className="t3-container"><p className="t3-eyebrow">{c.pages.work.eyebrow}</p><h2>{c.pages.work.title}</h2><WorkGrid locale={locale}/></div></section></>:
+ {page==="home"?<><section className={`t3-hero ${heroStyles.section}`}><div className={`t3-container ${heroStyles.layout}`}>
+  <div className={heroStyles.title}><p className="t3-eyebrow">{c.heroEyebrow}</p><h1>Mohamed <br/>Ben Yahmed</h1><p className="t3-eyebrow">{c.tagline}</p></div>
+  <HeroSignature locale={locale}/>
+  <div className={heroStyles.body}><p className="t3-intro">{c.introduction}</p><p className="t3-small">{c.location}</p><Buttons locale={locale}/></div>
+  </div></section><section className="t3-section"><div className="t3-container"><p className="t3-eyebrow">{c.pages.services.eyebrow}</p><h2>{c.pages.services.title}</h2><div className="t3-cards">{c.capabilities.map(item=><article className="t3-card" key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section><section className="t3-section t3-section-soft"><div className="t3-container"><p className="t3-eyebrow">{c.pages.work.eyebrow}</p><h2>{c.pages.work.title}</h2><WorkGrid locale={locale}/></div></section></>:
  <><section className="t3-page-head"><div className="t3-container"><p className="t3-eyebrow">{meta!.eyebrow}</p><h1>{meta!.title}</h1><p className="t3-intro">{meta!.lead}</p>
 
   {/* M08.05 — Recommendation submission CTA */}
