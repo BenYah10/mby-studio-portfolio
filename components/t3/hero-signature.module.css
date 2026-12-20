@@ -1,0 +1,323 @@
+/* HERO-01-B — Signature V2.6. Scoped to the localized home page only. */
+:global(.mby-t3) .section.section {
+  padding: clamp(30px, 4.5vw, 60px) 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  grid-template-areas: "title visual" "body visual";
+  column-gap: clamp(24px, 3.4vw, 48px);
+  align-items: center;
+}
+.title { grid-area: title; align-self: end; min-width: 0; }
+.body { grid-area: body; align-self: start; min-width: 0; }
+.visual {
+  grid-area: visual;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  isolation: isolate;
+}
+.orbit {
+  --turn: 0deg;
+  --spread: 1;
+  --depth: 0px;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --symbol-opacity: 0;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+}
+.aura {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d7e7f5 0%, #e7f0f8 58%, transparent 73%);
+  opacity: .9;
+}
+/* Two rings only: orbit radius 37.75%, portrait radius 33%. */
+.orbitLine {
+  position: absolute;
+  inset: 12.25%;
+  border: 1px solid #b9cfe2;
+  border-right-color: #b88b42;
+  border-bottom-color: #d8b66f;
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+.portraitRing {
+  position: absolute;
+  left: 17%;
+  top: 17%;
+  width: 66%;
+  height: 66%;
+  aspect-ratio: 1;
+  border: 1px solid #96b4d0;
+  border-radius: 50%;
+  background: #eaf2fa;
+  z-index: 3;
+}
+.portraitMask {
+  position: absolute;
+  inset: 3.4%;
+  width: 93.2%;
+  height: 93.2%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  clip-path: circle(50% at 50% 50%);
+  background: linear-gradient(180deg, #b6d5e6 0%, #c9e4f2 48%, #c3deed 100%);
+}
+.portraitImage {
+  position: absolute;
+  display: block;
+  top: 1%;
+  left: 50%;
+  height: 112%;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  transform: translateX(-50%);
+  object-fit: contain;
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+.nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  transform: rotate(var(--turn));
+  opacity: 1;
+  transition: opacity .45s ease-in-out;
+  pointer-events: none;
+}
+/* SSR fallback: portrait and first question remain readable before JS runs. */
+.orbit:not([data-ready]) .nodes { opacity: 0; }
+.orbit[data-depth="true"] .nodes {
+  z-index: 2;
+  opacity: var(--symbol-opacity);
+  transform: perspective(850px) translateZ(var(--depth))
+    rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(var(--turn))
+    scale(var(--spread));
+  transform-style: preserve-3d;
+  transition: none;
+  will-change: transform, opacity;
+}
+.orbit[data-depth="true"][data-foreground="true"] .nodes { z-index: 4; }
+.node {
+  position: absolute;
+  left: var(--node-x);
+  top: var(--node-y);
+  width: 9.9%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+.nodeCore {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #eef4fa;
+  color: #5f7fa0;
+  transform: rotate(calc(-1 * var(--turn)));
+  scale: 1;
+  transition: scale .45s cubic-bezier(.18,.78,.18,1), background .45s,
+    color .45s, border-color .45s, box-shadow .45s;
+}
+.orbit[data-depth="true"] .nodeCore {
+  transform: rotateZ(calc(-1 * var(--turn)))
+    rotateY(calc(-1 * var(--tilt-y))) rotateX(calc(-1 * var(--tilt-x)));
+  transition: scale .24s ease, background .24s, color .24s, border-color .24s, box-shadow .24s;
+}
+.nodeCore svg { width: 50%; height: 50%; stroke-width: 1.65; }
+.nodeCore.active {
+  scale: 1.2;
+  background: #142e4c;
+  border-color: #d9b166;
+  color: #fff;
+  box-shadow: 0 0 0 4px #d9b16635, 0 3px 8px #1638592b;
+}
+.nodeCore.active svg { stroke-width: 1.8; }
+.messageWrap {
+  width: min(100%, 405px);
+  margin-top: 2px;
+  position: relative;
+  z-index: 3;
+  text-align: left;
+}
+.messageStack { display: grid; grid-template-columns: minmax(0, 1fr); }
+.message {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+  min-height: 145px;
+  padding: 16px 17px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  overflow: hidden;
+  border: 1px solid #223e59;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(122deg, #10263f, #173652);
+  box-shadow: 0 12px 26px #1739571d;
+}
+.measure { visibility: hidden; pointer-events: none; box-shadow: none; }
+.message::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  border-radius: 8px;
+  background: #d9b166;
+}
+.messageTop {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  min-width: 0;
+}
+.role {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e6c98b;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.channel {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid #6483a276;
+  border-radius: 6px;
+  background: #ffffff0d;
+  color: #e6f0fa;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.channel svg { width: 13px; height: 13px; }
+.question {
+  margin: 0;
+  font-size: clamp(15px, 1.6vw, 17px);
+  font-weight: 400;
+  line-height: 1.47;
+  overflow-wrap: anywhere;
+  color: #fff;
+}
+.departing {
+  opacity: 0;
+  transform: translateY(-13px);
+  transition: opacity .24s ease, transform .24s ease;
+}
+.reveal { animation: messageEntrance .45s cubic-bezier(.18,.78,.18,1) both; }
+@keyframes messageEntrance {
+  from { opacity: 0; transform: translateY(-13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  margin-top: 6px;
+  color: #62758b;
+  font-size: 11px;
+}
+.caption { max-width: 70%; line-height: 1.3; }
+.controls { display: flex; flex-shrink: 0; align-items: center; gap: 3px; }
+.controls button {
+  font: inherit;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #315e96;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.controls button:hover { background: #e6eef7; }
+.controls button:disabled, .controls button[aria-disabled="true"] { opacity: .55; cursor: default; }
+.controls button:focus-visible { outline: 2px solid #315e96; outline-offset: 2px; }
+.controls button svg { width: 15px; height: 15px; }
+.controls .pause { background: #e2edf8; }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+  :global(.mby-t3) .section.section { padding: 22px 0 25px; }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "visual" "body";
+    row-gap: 16px;
+    text-align: center;
+  }
+  .title { align-self: start; }
+  :global(.mby-t3) .title h1 {
+    font-size: clamp(29px, 8.4vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -1.35px;
+    margin: 7px 0 8px;
+  }
+  .title h1 br { display: none; }
+  :global(.mby-t3) .title :global(.t3-eyebrow) { font-size: 10px; line-height: 1.7; letter-spacing: .75px; }
+  :global(.mby-t3) .body :global(.t3-intro) {
+    margin: 0 auto 7px;
+    font-size: 14px;
+    line-height: 1.55;
+    max-width: 450px;
+  }
+  :global(.mby-t3) .body :global(.t3-actions) { justify-content: center; margin-top: 14px; gap: 8px; }
+  .orbit { width: min(100%, 294px); }
+  .node { width: 10.56%; }
+  .nodeCore.active { box-shadow: 0 0 0 3px #d9b16635; }
+  .messageWrap { width: 100%; max-width: 410px; margin-top: 0; }
+  .message { min-height: 140px; padding: 13px 14px 14px; gap: 8px; }
+  .question { font-size: 15px; }
+  .controls button { width: 44px; height: 44px; }
+  .caption { max-width: 68%; }
+}
+@media (max-width: 345px) {
+  .layout { row-gap: 12px; }
+  .orbit { width: min(100%, 254px); }
+  .message { min-height: 164px; }
+  .messageTop { gap: 6px; }
+  .role { font-size: 11.5px; }
+}
+@media (pointer: coarse) {
+  .controls button { width: 44px; height: 44px; }
+  .caption { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit .nodes, .orbit:not([data-ready]) .nodes,
+  .orbit[data-depth="true"] .nodes { opacity: 1; z-index: 4; transform: rotate(var(--turn)); transition: none; }
+  .orbit[data-depth="true"] .nodeCore { transform: rotate(calc(-1 * var(--turn))); }
+  .nodeCore, .message { animation: none; transition: none; }
+  .departing, .reveal { opacity: 1; transform: none; animation: none; transition: none; }
+}
