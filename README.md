@@ -1,212 +1,275 @@
-# MBY STUDIO PORTFOLIO
+# MBY Consulting
 
-> **Functional Analyst • System Analyst • Product Builder**  
-> Turning complex business and system challenges into clear digital products.
+> **Business Analysis · Functional Analysis · ERP & Business Systems**\
+> Connecting business needs, processes, systems and data to design practical, reliable and user-centered digital solutions.
 
-<p align="center">
-  <img src="/public/images/readme/hero-homepage.webp"
-       alt="MBY Studio Portfolio Hero"
-       width="100%">
-</p>
+**Professional portfolio and independent consulting initiative**\
+Mohamed Ben Yahmed · Montréal, Québec, Canada
+
+[Live portfolio — Français](https://mbyconsulting.ca/fr/) · [Live portfolio — English](https://mbyconsulting.ca/en/) · [GitHub repository](https://github.com/BenYah10/mby-studio-portfolio)
+
+[![MBY Consulting homepage, English version, showing the interactive professional signature](docs/images/readme/hero-homepage-en.webp)](docs/images/readme/hero-homepage-en.webp)
+
+*MBY Consulting in production — English homepage and interactive Signature V2.6.*
+
+---
 
 ## Overview
 
-MBY Studio Portfolio is the central hub of my professional work and selected case studies.
+MBY Consulting is a bilingual professional portfolio and digital solution designed to demonstrate my approach to business analysis, functional architecture, enterprise systems, operational improvement and digital transformation.
 
-The portfolio is designed to show how I approach business and system challenges through functional analysis, process mapping, systems thinking, business intelligence, structured documentation and digital product development.
+Rather than presenting a traditional online résumé, the platform demonstrates **how business needs are understood, structured, translated into functional requirements, validated and delivered**.
 
-Rather than acting as a traditional online résumé, the site focuses on **how problems are analyzed, structured and translated into practical deliverables**.
+The project has evolved from the original MBY Studio portfolio into a consulting-oriented platform that combines public-facing services, interactive case studies, professional recommendations and internal administration capabilities.
 
-## Professional Positioning
+MBY Consulting is an independent professional initiative in development. The existing GitHub repository retains its historical technical name, `mby-studio-portfolio`.
 
-My work sits at the intersection of:
+## Areas of expertise
 
-- Business & Functional Analysis
-- Systems Analysis
-- Business Process Mapping
-- Requirements & Business Rules Documentation
-- ERP / Application Support Analysis
-- Data & Business Intelligence
-- Process Improvement
-- Digital Product Thinking
+| Area | Capabilities |
+| --- | --- |
+| **Business & functional analysis** | Requirements elicitation, business rules, functional specifications, fit/gap analysis and acceptance criteria |
+| **Process & systems mapping** | End-to-end workflows, application interactions, information flows and control points |
+| **ERP & application analysis** | ERP processes, Procure-to-Pay (P2P), supply chain, application issues and functional impacts |
+| **Operational improvement** | Identification of operational friction, prioritization, recommendations and performance indicators |
+| **Data governance & business intelligence** | Data lifecycle rules, data quality, Power BI, KPIs and decision support |
+| **Digital solution delivery** | Solution framing, user experience, functional validation, testing, documentation and release management |
 
-The portfolio is progressively evolving toward a consulting-oriented experience designed to demonstrate not only what I know, but also **what I can take ownership of and deliver**.
+## Delivery approach
 
-## How I Work
+**Understand → Map → Analyze → Define → Validate → Deliver → Improve**
 
-My approach follows a structured delivery mindset:
+This approach is applied to case studies and platform features through functional requirements, traceable business rules, design decisions, implementation, acceptance testing and release documentation.
 
-**Understand → Map → Analyze → Recommend → Validate → Deliver**
+## Platform capabilities
 
-This approach is reflected throughout the case studies and project documentation presented in the portfolio.
+| Capability | Description | Delivery status |
+| --- | --- | --- |
+| Bilingual professional website | French and English public experience, service offering and professional positioning | Live |
+| Custom domain | Official website at `mbyconsulting.ca` | Live |
+| Case studies | Structured business, systems, data and digital-product studies | Published |
+| Professional recommendations | Submission, consent, email verification, review and controlled publication | Implemented |
+| Data Governance & Data Lifecycle Management | Interactive bilingual case study with executable business rules and fictional scenarios | Released |
+| Interactive homepage signature | Original 3D animation illustrating business questions across 12 professional profiles | Released |
+| Internal administration | Restricted workflows for recommendations, retention governance and infrastructure/budget monitoring | Developed and tested internally |
+| Contact and mandate acquisition | Public contact activation and future qualification, CRM and mandate-management workflows | Planned / in functional design |
 
-## What This Portfolio Demonstrates
+Public availability and internal delivery status are distinguished intentionally. Restricted administration features are not part of the public visitor experience.
 
-| Domain | Capabilities |
-|---|---|
-| Functional Analysis | Requirements, business rules, fit/gap, acceptance criteria |
-| Systems Analysis | Application landscapes, system interactions, functional flows |
-| Process Mapping | End-to-end processes, swimlanes, operational workflows |
-| Business Intelligence | Power BI, KPIs, reporting and data interpretation |
-| ERP / Application Analysis | Functional support, process analysis, incident investigation |
-| Product Thinking | Discovery, validation, roadmap and solution framing |
-| Documentation | Structured functional and business documentation |
-| Front-End Delivery | Next.js, TypeScript, Tailwind CSS |
+---
 
-## Selected Work
+## Featured case studies and releases
 
-| Project | Description | Primary Focus | Status |
-|---|---|---|:---:|
-| 🟦 **BlueKioskTech** | Digital product and validation platform supporting technology concepts and product initiatives. | Product Strategy · Functional Analysis · Digital Delivery | ✅ Active |
-| 🏭 **Manufacturing Business Systems Mapping** | Conceptual case study mapping a manufacturing operating model across CRM, project execution, ERP/P2P, data and governance. | Business Systems Analysis · Process Mapping · Functional Architecture | ✅ Published |
-| 📊 **BIXI Operations Dashboard** | Operational analytics case study built around Power BI and KPI-driven decision support. | Business Intelligence · Data Analysis | 🚧 In Progress |
-| 🤖 **Executive AI English Coach** | AI-assisted learning product concept focused on structured professional English development. | Product Design · AI-Assisted Experience | 🚧 In Progress |
-| ✈️ **TripScore AI** | Travel planning product concept focused on structured discovery and decision support. | Product Discovery · Product Thinking | 🚧 In Design |
+### Data Governance & Data Lifecycle Management (DG-DLM)
 
-## Manufacturing Business Systems Mapping
+**Data governance · Business rules · Functional architecture · Interactive decision support**
 
-The **Manufacturing Business Systems Mapping** case study demonstrates a structured approach to analyzing a multi-system operating environment.
+An interactive, bilingual case study demonstrating how data retention, publication, protection and lifecycle decisions can be modeled as explicit business rules and measurable outcomes.
 
-It covers:
+It includes:
 
-- Business challenge framing
-- Analysis methodology
-- End-to-end process architecture
-- Systems and data architecture
-- Process inventory
-- CRM deep dive
-- Procurement / P2P deep dive
-- Data governance and controls
-- Process improvement framework
-- Delivery-oriented conclusions
+- Retention deadlines and applicable lifecycle rules.
+- A Retention & Protection Explorer that evaluates the effect of dates and protection states.
+- A Business Decision Explorer that models administrative decisions and their consequences.
+- Publication and hold protections, review cycles and calculated purge eligibility.
+- Simulated notification thresholds, illustrative scenarios and reproducible test cases.
 
-The case study is intentionally presented as a **conceptual professional case study** and does not represent a client implementation.
+**Delivery:** V1.0 released on December 18, 2026.\
+**Validation:** 64/64 automated model tests passed in the release acceptance process.
 
-## Technology Stack
+The public demonstration uses fictional records and illustrative business rules. It does not execute real deletions or send real notifications. The illustrated retention periods are specific to the example model and do not constitute legal advice or a compliance certification.
 
-| Layer | Technology | Purpose |
-|---|---|---|
-| 🚀 Framework | Next.js 16 | App Router, performance and scalable application structure |
-| 💻 Language | TypeScript | Type safety and maintainability |
-| 🎨 Styling | Tailwind CSS | Responsive design system and rapid UI development |
-| ✨ Motion | Framer Motion | Interface transitions and interactive visual storytelling |
-| 🧩 UI Architecture | React Components | Modular and reusable components |
-| 📂 Content Architecture | TypeScript Content Modules | Separation between content and presentation |
-| ☁️ Deployment | Vercel | Continuous deployment from GitHub |
-| 🔄 Version Control | Git & GitHub | Source control and release workflow |
+[![DG-DLM Retention and Protection Explorer, fictional scenario S08, with a Protected result](docs/images/readme/dg-dlm-retention-explorer-en.webp)](docs/images/readme/dg-dlm-retention-explorer-en.webp)
 
-## Architecture
+*Scenario S08 — An active publication protects a fictional record five days after its applicable retention deadline. Capture from the public interactive demonstration.*
+
+[![DG-DLM decision explanation and simulated notifications for the protected record](docs/images/readme/dg-dlm-decision-outcome-en.webp)](docs/images/readme/dg-dlm-decision-outcome-en.webp)
+
+*Business-rule explanation, scheduled review and notification simulation; no real data is deleted and no real notification is sent.*
+
+### Interactive homepage signature — MBY-HERO-01
+
+**User experience · Interactive storytelling · Accessibility · Responsive design**
+
+An original animated professional signature built around a circular portrait and 12 illustrative business scenarios representing different professional roles.
+
+It combines synchronized questions, 3D motion, user-controlled playback, responsive behavior, reduced-motion support and French/English content.
+
+**Delivery:** Signature V2.6 released on December 20, 2026.\
+**Validation:** 13/13 automated tests passed in the release acceptance process.
+
+The business scenarios are fictional examples of the types of challenges addressed through business and functional analysis.
+
+### Manufacturing Business Systems Mapping
+
+**Business systems analysis · Process architecture · ERP & CRM interactions**
+
+A conceptual case study mapping a manufacturing operating model across CRM, ERP and procurement, project execution, field service, data and business intelligence.
+
+The study covers business challenge framing, end-to-end processes, application and data architecture, process inventory, CRM and P2P deep dives, control points and improvement opportunities.
+
+**Status:** Published conceptual study. No client implementation is claimed.
+
+[![French-language conceptual enterprise process map showing 12 process stages and connected business systems](docs/images/readme/enterprise-process-map-fr.webp)](docs/images/readme/enterprise-process-map-fr.webp)
+
+*Conceptual enterprise ecosystem map (French). Select the image to enlarge the process stages, system interactions, data flows and cross-functional controls.*
+
+### Additional portfolio projects
+
+| Project | Demonstrated capabilities | Status |
+| --- | --- | --- |
+| **BlueKioskTech** | Product strategy, functional analysis, innovation and digital product validation | Portfolio study · In development |
+| **BIXI Operations Dashboard** | Power BI, operational analytics, data modeling and KPI-driven decision support | Portfolio study |
+| **Executive AI English Coach** | AI-assisted learning, product design and knowledge architecture | Private development |
+| **TripScore AI** | Product discovery, travel intelligence and recommendation logic | Product design |
+
+[Explore the public case studies](https://mbyconsulting.ca/fr/)
+
+---
+
+## Professional recommendations, governance and administration
+
+The platform includes a structured recommendation workflow with submission, consent, verification, review and publication controls.
+
+[![Public Recommendations page with submission button and unattributed partial excerpts](docs/images/readme/professional-recommendations-en.webp)](docs/images/readme/professional-recommendations-en.webp)
+
+*Public Recommendations page — verified professional recommendations and the submission entry point.*
+
+Internal administration capabilities support operational oversight, lifecycle governance and infrastructure cost monitoring. These capabilities illustrate how functional requirements, security considerations and administrative workflows can be incorporated into a digital product.
+
+The design separates the public visitor experience from restricted administrative functions. Lifecycle rules, access controls and traceability are treated as design requirements rather than as an afterthought.
+
+## Technology stack
+
+| Layer | Technology / approach |
+| --- | --- |
+| Application framework | Next.js 16 (App Router) |
+| UI | React, TypeScript, reusable components |
+| Styling & motion | Tailwind CSS, CSS Modules and Framer Motion |
+| Localization | Bilingual FR/EN routing and content architecture |
+| Data | PostgreSQL / Supabase |
+| Supporting services | Resend (email), Cloudflare Turnstile (abuse prevention), Upstash Redis (rate limiting) |
+| Quality & validation | Automated tests, TypeScript, ESLint and functional acceptance testing |
+| Source control & deployment | Git, GitHub and Vercel |
+
+## Repository structure
+
+The codebase separates application routes, presentation, content, data-related resources and automated tests.
 
 ```text
-app/
-components/
-content/
-public/
-styles/
-lib/
+app/          Application routes and page structure
+components/   Reusable UI and feature components
+content/      Structured content and case-study definitions
+database/     Database-related project resources
+i18n/         Internationalization resources
+lib/          Shared application logic
+public/       Public static assets
+styles/       Shared styling
+tests/        Automated tests
+types/        Shared TypeScript types
 ```
 
-## Core Principles
+This is a high-level view of the repository, not an inventory of private configuration or operational data.
 
-- Business-first thinking
-- Clear functional reasoning
-- Structured documentation
-- User-centered design
-- Modular architecture
-- Reusable components
-- Responsive delivery
-- Continuous improvement
-- Scalability by design
+## Design and governance principles
 
-## Design Decisions
+- Business-first thinking and clear functional reasoning.
+- Responsive, bilingual and accessible user experiences.
+- Explicit business rules and lifecycle decisions.
+- Separation of content, presentation and reusable application logic.
+- Privacy-aware handling of professional information.
+- Restricted administration and controlled access to sensitive functions.
+- Traceability, functional validation and documented delivery decisions.
+- Progressive improvement based on operational needs and feedback.
 
-- Case-study-driven content
-- Laptop-first responsive design with dedicated tablet, mobile and large-screen behavior
-- Modular project-specific sections
-- Motion used to explain systems and relationships, not only for decoration
-- Clear separation between portfolio content and presentation logic
-- Progressive evolution toward a bilingual FR/EN experience
+## Local development
 
-## Key Features
-
-- Professional homepage
-- Dynamic project pages
-- Detailed case studies
-- Responsive layout across desktop, laptop, tablet and smartphone
-- Interactive motion system
-- Project-specific visual storytelling
-- Vercel production deployment
-- FR/EN language switch planned
-
-## Local Development
+Install project dependencies and start the Next.js development server:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Production build:
+Open `http://localhost:3000` to view the local application.
+
+Build the production application:
 
 ```bash
 npm run build
 ```
 
-## Deployment
+Features that depend on external services may require authorized environment-specific configuration. Credentials, API keys, private configuration and real personal data must not be committed to the repository.
+
+## Quality and release workflow
+
+The delivery approach follows a controlled progression:
 
 ```text
-GitHub (main)
-      ↓
-    Vercel
-      ↓
- Production
+Scoped requirement / business decision
+                 |
+         Feature or fix branch
+                 |
+      Local checks and functional tests
+                 |
+        GitHub PR + Vercel Preview
+                 |
+    Acceptance and regression validation
+                 |
+            Merge to main
+                 |
+       Production deployment and UAT
 ```
 
-Production portfolio:
+Feature-level automated test results are reported in the relevant release documentation. They do not represent an exhaustive audit of the complete platform.
 
-**https://mby-studio-portfolio.vercel.app**
+## Deployment
+
+**Production:** [https://mbyconsulting.ca](https://mbyconsulting.ca/fr/)
+
+| Language | Public entry point |
+| --- | --- |
+| Français (default) | [mbyconsulting.ca/fr/](https://mbyconsulting.ca/fr/) |
+| English | [mbyconsulting.ca/en/](https://mbyconsulting.ca/en/) |
+
+The platform is deployed through GitHub and Vercel. The public brand and official domain are MBY Consulting; the historical repository name has been retained to preserve technical continuity.
 
 ## Roadmap
 
-- [x] Portfolio foundation
-- [x] Responsive homepage
-- [x] Dynamic project pages
-- [x] Manufacturing Business Systems Mapping case study
-- [x] GitHub → Vercel production workflow
-- [ ] FR/EN language switch
-- [ ] Consulting / Services page
-- [ ] Professional recommendations / LinkedIn proof
-- [ ] Consulting-focused calls to action
-- [ ] Custom domain
-- [ ] Continued case-study expansion
+### Delivered or implemented
 
-## Next Evolution
+- [x] Professional portfolio foundation and responsive experience.
+- [x] Bilingual French/English public website.
+- [x] Consulting-oriented service positioning and public case studies.
+- [x] Manufacturing Business Systems Mapping conceptual case study.
+- [x] Custom domain and MBY Consulting rebranding.
+- [x] Professional recommendation submission and publication workflow.
+- [x] Data Governance & Data Lifecycle Management interactive case study.
+- [x] Interactive homepage signature (MBY-HERO-01).
+- [x] Internal administration capabilities developed and tested.
+- [x] GitHub / Vercel release workflow.
 
-The next phase of the portfolio will focus on evolving the site from a professional portfolio into a stronger **consulting and mandate acquisition platform**.
+### Next evolution
 
-The objective is to help recruiters, IT managers and potential clients quickly understand:
+- [ ] Expand service-oriented discovery by business role, sector and operational challenge.
+- [ ] Activate public contact collection when operational prerequisites are met.
+- [ ] Design and deliver prospect qualification and CRM workflows.
+- [ ] Develop opportunity and mandate-management capabilities.
+- [ ] Continue expanding the business systems, ERP and data governance case-study portfolio.
+- [ ] Continue improving application quality, accessibility and operational maintainability.
 
-- what types of mandates I can take on;
-- how I approach business and systems analysis;
-- what deliverables I can produce;
-- how I structure and validate my work;
-- what professional evidence supports my experience;
-- how to contact me to discuss a mandate.
+These roadmap items are planned or under design; they are not presented as active production functionality.
 
-The public website will remain focused on services, delivery capability, case studies, quality and professional credibility.
+---
 
 ## About
 
-**Mohamed Ben Yahmed**
-
-Functional Analyst • System Analyst • Product Builder
-
+**Mohamed Ben Yahmed**\
+Business Analyst · Functional Analyst · ERP & Business Systems\
 Montréal, Québec, Canada
 
-## Connect
-
-- 🌐 **Portfolio:** https://mby-studio-portfolio.vercel.app
-- 💻 **GitHub:** https://github.com/BenYah10
-- 💼 **LinkedIn:** Add your public LinkedIn profile URL here
+- [MBY Consulting — Professional portfolio](https://mbyconsulting.ca/fr/)
+- [GitHub — BenYah10](https://github.com/BenYah10)
 
 ## License
 
