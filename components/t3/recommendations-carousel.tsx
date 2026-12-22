@@ -90,6 +90,15 @@ function getPublicLinkedInHref(item: {
     return "https://www.linkedin.com/in/albert-issac-fall-43ba7a13b";
   }
 
+  // DEF-025-HF01: Temporary correction after an author URL change.
+  // Remove after ADM-16 consent rectification is implemented.
+  if (
+    item.publication_id === "feb79152-006a-4995-b7f2-1e140d226171" &&
+    item.linkedin_url === "https://www.linkedin.com/in/cedric-kayo-177a4279"
+  ) {
+    return "https://www.linkedin.com/in/cedric-k-177a4279";
+  }
+
   return item.linkedin_url;
 }
 
