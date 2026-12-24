@@ -71,6 +71,21 @@ function isValidPublication(
 // 4. Read approved publications
 // ============================================================
 
+// Shared FR/EN display order. Unranked publications keep their relative order.
+const publicationRank = new Map<string, number>([
+  ["feb79152-006a-4995-b7f2-1e140d226171", 1],
+  ["58f4555a-df74-4af8-8722-7c94c3e94770", 2],
+  ["cf09f3b2-9080-4975-b2b4-3e873a2f9481", 3],
+  ["5e739c1d-ed9b-4fa0-b098-a4a3e432976b", 4],
+  ["831c24ff-ca76-424c-9c1e-561cc5ae1dc0", 5],
+  ["97a410db-652b-4e9b-97f1-c2b87872915b", 6],
+  ["64d8e450-f0ac-4246-a63c-999a7730e25b", 7],
+]);
+
+function displayRank(item: PublishedRecommendation): number {
+  return publicationRank.get(item.publication_id) ?? Number.MAX_SAFE_INTEGER;
+}
+
 export async function getPublishedRecommendations():
   Promise<PublishedRecommendation[]> {
 
@@ -103,5 +118,5 @@ export async function getPublishedRecommendations():
     );
   }
 
-  return Array.from(rows);
+  return Array.from(rows).sort((a, b) => displayRank(a) - displayRank(b));
 }
