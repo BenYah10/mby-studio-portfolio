@@ -11,6 +11,16 @@
  /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The validator loads pdf-lib from the packaged filesystem in a child process.
+  outputFileTracingIncludes: {
+    "/admin/api/infrastructure/invoices": [
+      "./node_modules/pdf-lib/**",
+      "./node_modules/@pdf-lib/**",
+      "./node_modules/pako/**",
+      "./node_modules/tslib/**",
+      "./certificates/supabase-root-2021.crt",
+    ],
+  },
   trailingSlash: true,
   async headers() {
     // Preserve the existing public SEO behavior.

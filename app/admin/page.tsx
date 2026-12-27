@@ -1,10 +1,11 @@
 /**
  * MBY Consulting - Protected administrative dashboard.
- * Isolated local TEST environment.
+ * Administrative TEST and Production environments.
  * AAL2 and RBAC validation before rendering.
  */
 
 import { headers } from "next/headers";
+import { isAdminInvoiceReleaseEnabled } from "@/lib/admin/admin-invoice-release";
 import { notFound } from "next/navigation";
 
 import { AdminBusinessEnvironment } from "@/components/admin/admin-business-environment";
@@ -49,8 +50,9 @@ export default async function AdminPage({
     notFound();
   }
 
+  let config: ReturnType<typeof getAdminAuthConfig>;
   try {
-    getAdminAuthConfig();
+    config = getAdminAuthConfig();
   } catch {
     notFound();
   }
@@ -73,7 +75,12 @@ export default async function AdminPage({
       idleExpiresAt={access.session.idleExpiresAt.getTime()}
       tokenExpiresAt={access.identity.expiresAt * 1000}
     >
-      <AdminBusinessEnvironment environment={getAdminAuthConfig().environment}><AdminShell /></AdminBusinessEnvironment>
+      <AdminBusinessEnvironment
+        environment={config.environment}
+        invoicesEnabled={isAdminInvoiceReleaseEnabled(config.environment)}
+      >
+        <AdminShell />
+      </AdminBusinessEnvironment>
     </AdminSessionBoundary>
   );
 
