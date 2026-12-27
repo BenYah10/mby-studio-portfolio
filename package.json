@@ -18,6 +18,8 @@
     "framer-motion": "latest",
     "lucide-react": "latest",
     "next": "16.4.6",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
     "postcss": "8.5.33",
     "postgres": "4.1.1",
     "react": "latest",

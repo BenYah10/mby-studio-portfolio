@@ -734,3 +734,20 @@
 .adm-inf-form,.adm-detail-panel{scroll-margin-top:16px}
 .adm-rec-table tbody tr{scroll-margin-top:16px}
 @media(max-width:600px){.adm-inf-fields{grid-template-columns:1fr}}
+
+.adm-invoice-dialog { width: min(740px, calc(100vw - 32px)); overflow-wrap: anywhere; }
+.adm-invoice-dialog[data-preview="true"] { width: min(940px, calc(100vw - 32px)); }
+.adm-invoice-fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+.adm-invoice-file { grid-column: 1 / -1; }
+.adm-invoice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid #dae2eb;
+}
+.adm-invoice-row > div { min-width: 0; }
+.adm-invoice-row small { display: block; }
+.adm-invoice-preview { max-height: 58dvh; overflow: auto; background: #e5edf4; }
